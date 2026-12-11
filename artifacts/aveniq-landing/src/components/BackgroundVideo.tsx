@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
-const VIDEO_URL = "/videos-webm/hero-bg.webm";
+const DESKTOP_MP4_URL = "/videos/hero-bg.mp4";
+const MOBILE_MP4_URL = "/videos/hero-bg-mobile.mp4";
+const WEBM_FALLBACK_URL = "/videos-webm/hero-bg.webm";
 
 export default function BackgroundVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -9,49 +11,61 @@ export default function BackgroundVideo() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video || typeof window === "undefined") return;
-    if (window.innerWidth < 768 || (navigator as any).connection?.saveData) return;
 
     const loadHeroVideo = () => {
       if (video.querySelector("source")) return; // Already loaded
-      const source = document.createElement("source");
-      source.src = VIDEO_URL;
-      source.type = "video/webm";
-      video.appendChild(source);
+      const isMobile = window.innerWidth < 768;
+
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
+
+      const mp4Source = document.createElement("source");
+      mp4Source.src = isMobile ? MOBILE_MP4_URL : DESKTOP_MP4_URL;
+      mp4Source.type = "video/mp4";
+      video.appendChild(mp4Source);
+
+      if (!isMobile) {
+        const webmSource = document.createElement("source");
+        webmSource.src = WEBM_FALLBACK_URL;
+        webmSource.type = "video/webm";
+        video.appendChild(webmSource);
+      }
+
       video.load();
       video.play().catch(() => {
-        // ignore autoplay errors
+        // Fallback: loadeddata still reveals the first frame cleanly when autoplay is restricted
       });
     };
 
     let idleId: number | null = null;
-    let timeoutId: any = null;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
 
-    if (typeof window !== "undefined") {
-      if ("requestIdleCallback" in window) {
-        idleId = window.requestIdleCallback(() => {
-          loadHeroVideo();
-        });
-        timeoutId = setTimeout(() => {
-          loadHeroVideo();
-        }, 1500);
-      } else {
-        timeoutId = setTimeout(loadHeroVideo, 1500);
-      }
+    if ("requestIdleCallback" in window) {
+      idleId = window.requestIdleCallback(() => {
+        loadHeroVideo();
+      });
+      timeoutId = setTimeout(loadHeroVideo, 800);
+    } else {
+      timeoutId = setTimeout(loadHeroVideo, 800);
     }
 
-    const handlePlaying = () => {
-      setVideoActive(true);
-    };
-    video.addEventListener("playing", handlePlaying);
+    const revealVideo = () => setVideoActive(true);
+    video.addEventListener("playing", revealVideo);
+    video.addEventListener("loadeddata", revealVideo);
 
     return () => {
-      if (idleId !== null && typeof window !== "undefined" && "cancelIdleCallback" in window) {
+      if (idleId !== null && "cancelIdleCallback" in window) {
         window.cancelIdleCallback(idleId);
       }
       if (timeoutId) {
         clearTimeout(timeoutId);
       }
-      video.removeEventListener("playing", handlePlaying);
+      video.removeEventListener("playing", revealVideo);
+      video.removeEventListener("loadeddata", revealVideo);
     };
   }, []);
 
