@@ -66,7 +66,7 @@ export default function ContactPage() {
   const [formErrors, setFormErrors] = useState<Partial<Record<keyof ContactFormFields, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
-  
+
   // Anti-bot security markers
   const loadTimeRef = useRef<number>(0);
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
@@ -141,7 +141,7 @@ export default function ContactPage() {
       let data: any = {};
       try {
         data = await res.json();
-      } catch (e) {}
+      } catch (e) { }
 
       if (!res.ok) {
         let errorMsg = data.error || "An unexpected error occurred. Please try again in a few minutes.";
@@ -152,7 +152,7 @@ export default function ContactPage() {
         } else if (res.status === 429) {
           errorMsg = "Too many requests have been submitted from your network. Please try again later.";
         }
-        
+
         toast({
           title: "Submission Failed",
           description: errorMsg,
@@ -212,7 +212,7 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto">
           {/* Hero Section */}
           <div className="max-w-2xl mb-16 sm:mb-20">
-            <h1 
+            <h1
               className="text-5xl md:text-7xl font-medium tracking-tight text-white mb-6"
               style={{ fontFamily: "'Instrument Serif', serif", letterSpacing: "-0.03em" }}
             >
