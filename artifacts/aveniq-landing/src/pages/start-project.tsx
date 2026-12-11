@@ -365,6 +365,7 @@ export default function StartProjectPage() {
       <SEOHead
         title="Start Your Project | Aveniq — AI & Custom SaaS Development Partner"
         description="Launch your custom software, SaaS, or AI automation project with Aveniq. Share scope, budget, and timeline for a kickoff plan."
+        canonical="https://www.theaveniq.site/start-project"
         keywords="Start project, custom software development, hire SaaS engineers, hire AI agent developers, software project estimate, software kickoff"
       />
       <SchemaMarkup
@@ -410,6 +411,7 @@ export default function StartProjectPage() {
             {/* Next Steps Info */}
             <div className="text-left bg-white/[0.02] border border-white/[0.04] rounded-2xl p-6 mb-10 max-w-md mx-auto">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-4">What happens next?</h3>
+              <ul className="space-y-3.5 text-xs text-white/50 font-light leading-relaxed">
                 <li className="flex items-start gap-2.5">
                   <span className="text-white font-mono">1.</span>
                   <span>We review your requirements and tech specifications.</span>
@@ -470,17 +472,21 @@ export default function StartProjectPage() {
               <div className="mb-12">
                 <h2 className="text-xs font-mono uppercase tracking-widest text-[#9C89D9]/80 mb-6">Why Aveniq</h2>
                 <div className="space-y-4">
+                  <div className="p-5 rounded-2xl border border-white/[0.04] bg-white/[0.01]">
                     <h3 className="text-sm font-semibold text-white mb-1">Strategy First</h3>
                     <p className="text-white/40 text-xs leading-relaxed font-light">Every project begins with a technical and business discovery session.</p>
                   </div>
+                  <div className="p-5 rounded-2xl border border-white/[0.04] bg-white/[0.01]">
                     <h3 className="text-sm font-semibold text-white mb-1">Built For Scale</h3>
                     <p className="text-white/40 text-xs leading-relaxed font-light">Architecture designed for growth, performance, and security.</p>
                   </div>
                   <div className="p-5 rounded-2xl border border-white/[0.04] bg-white/[0.01]">
+                    <h3 className="text-sm font-semibold text-white mb-1">Fast Execution</h3>
                     <p className="text-white/40 text-xs leading-relaxed font-light">Rapid delivery cycles without compromising quality.</p>
                   </div>
                 </div>
               </div>
+
               {/* Process Timeline */}
               <div>
                 <h2 className="text-xs font-mono uppercase tracking-widest text-[#9C89D9]/80 mb-6">Consultation Process</h2>
@@ -489,25 +495,30 @@ export default function StartProjectPage() {
                     <span className="absolute -left-[29px] top-1.5 w-1.5 h-1.5 rounded-full bg-[#9C89D9]" />
                     <span className="block text-[10px] font-mono uppercase tracking-wider text-white/30 mb-0.5">01</span>
                     <p className="text-sm font-medium text-white">Discovery Call</p>
+                  </div>
                   <div className="relative">
                     <span className="absolute -left-[29px] top-1.5 w-1.5 h-1.5 rounded-full bg-white/20" />
                     <span className="block text-[10px] font-mono uppercase tracking-wider text-white/30 mb-0.5">02</span>
                     <p className="text-sm font-medium text-white">Project Planning</p>
+                  </div>
                   <div className="relative">
                     <span className="absolute -left-[29px] top-1.5 w-1.5 h-1.5 rounded-full bg-white/20" />
                     <span className="block text-[10px] font-mono uppercase tracking-wider text-white/30 mb-0.5">03</span>
                     <p className="text-sm font-medium text-white">Proposal & Roadmap</p>
                   </div>
+                  <div className="relative">
                     <span className="absolute -left-[29px] top-1.5 w-1.5 h-1.5 rounded-full bg-white/20" />
                     <span className="block text-[10px] font-mono uppercase tracking-wider text-white/30 mb-0.5">04</span>
                     <p className="text-sm font-medium text-white">Development Kickoff</p>
                   </div>
                 </div>
+              </div>
             </div>
 
             {/* Right Side (55% on Desktop) */}
             <div className="w-full lg:w-[55%]">
               {/* Social Proof Header Row */}
+              <div className="mb-6 px-1.5 text-center sm:text-left select-none">
                 <p className="text-xs text-white/40 mb-3 font-light">Trusted by startups, agencies, and growing businesses.</p>
                 <div className="flex flex-wrap justify-center sm:justify-start items-center gap-x-5 gap-y-2 text-[10px] font-mono tracking-wider uppercase text-white/30">
                   <span>150+ Projects</span>
@@ -548,6 +559,7 @@ export default function StartProjectPage() {
                           onChange={handleInputChange(setName)}
                           className={`w-full h-12 bg-white/[0.03] border ${errors.name ? "border-rose-500/50 focus:ring-rose-500/30" : "border-white/10 focus:ring-[#9C89D9]/50"} rounded-xl px-4 py-3 focus:outline-none focus:ring-1 focus:border-transparent text-white placeholder:text-white/20 transition-all duration-200 text-sm`}
                           placeholder="your name"
+                        />
                         {errors.name && (
                           <span className="block mt-1.5 text-xs text-rose-400 font-medium">{errors.name}</span>
                         )}
@@ -583,6 +595,7 @@ export default function StartProjectPage() {
                           className={`w-full h-12 bg-white/[0.03] border ${errors.company ? "border-rose-500/50 focus:ring-rose-500/30" : "border-white/10 focus:ring-[#9C89D9]/50"} rounded-xl px-4 py-3 focus:outline-none focus:ring-1 focus:border-transparent text-white placeholder:text-white/20 transition-all duration-200 text-sm`}
                           placeholder="your company"
                         />
+                        {errors.company && (
                           <span className="block mt-1.5 text-xs text-rose-400 font-medium">{errors.company}</span>
                         )}
                       </div>
@@ -668,6 +681,7 @@ export default function StartProjectPage() {
                           >
                             <option value="" disabled className="bg-black">select range</option>
                             <option value="Under ₹50,000" className="bg-black">Under ₹50,000</option>
+                            <option value="₹50,000 - ₹2 Lakhs" className="bg-black">₹50,000 - ₹2 Lakhs</option>
                             <option value="₹2 Lakhs - ₹5 Lakhs" className="bg-black">₹2 Lakhs - ₹5 Lakhs</option>
                             <option value="₹5 Lakhs - ₹10 Lakhs" className="bg-black">₹5 Lakhs - ₹10 Lakhs</option>
                             <option value="₹10 Lakhs+" className="bg-black">₹10 Lakhs+</option>
@@ -724,6 +738,7 @@ export default function StartProjectPage() {
                         ></textarea>
                         {errors.message && (
                           <span className="block mt-1.5 text-xs text-rose-400 font-medium">{errors.message}</span>
+                        )}
                       </div>
                     </div>
                   </div>
