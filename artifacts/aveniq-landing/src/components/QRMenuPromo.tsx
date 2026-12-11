@@ -143,7 +143,7 @@ export default function QRMenuPromo() {
             </motion.div>
 
             {/* Bottom Subtitle */}
-            <p className="text-xs text-[#766A5F]/80 font-light mt-6 tracking-wide">
+            <p className="text-xs text-[#5C5047] font-light mt-6 tracking-wide">
               Simple for owners. Beautiful for customers. Built to grow.
             </p>
           </div>

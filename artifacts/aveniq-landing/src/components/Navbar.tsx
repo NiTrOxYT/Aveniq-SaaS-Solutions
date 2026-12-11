@@ -64,8 +64,8 @@ export default function Navbar({ theme }: NavbarProps = {}) {
       className="fixed top-0 left-0 right-0 z-50 py-4 md:py-6 transition-all duration-300 border-transparent bg-transparent"
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 outline-none">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" fill="none" className="h-8 md:h-10 w-auto">
+        <Link href="/" aria-label="Aveniq Home" className="flex items-center gap-2 outline-none">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" fill="none" className="h-8 md:h-10 w-auto">
             <defs>
               <linearGradient id="logo_grad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#6750A4" />

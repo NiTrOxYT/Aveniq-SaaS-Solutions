@@ -14,23 +14,23 @@ export default function HeroSection() {
   const primaryBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const tl = gsap.timeline({ delay: 0.5 });
+    const tl = gsap.timeline();
 
     tl.fromTo(badgeRef.current,
       { y: 12, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }
+      { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }
     );
 
     tl.fromTo(line1Ref.current,
-      { y: 80, opacity: 0, skewY: 3 },
-      { y: 0, opacity: 1, skewY: 0, duration: 1, ease: "power4.out" },
-      "-=0.2"
+      { y: 24, skewY: 1.5 },
+      { y: 0, skewY: 0, duration: 0.7, ease: "power4.out" },
+      0
     );
 
     tl.fromTo(line2Ref.current,
-      { y: 80, opacity: 0, skewY: 3 },
-      { y: 0, opacity: 1, skewY: 0, duration: 1, ease: "power4.out" },
-      "-=0.75"
+      { y: 24, skewY: 1.5 },
+      { y: 0, skewY: 0, duration: 0.7, ease: "power4.out" },
+      0.08
     );
 
     tl.fromTo(glowRef.current,
@@ -40,9 +40,9 @@ export default function HeroSection() {
     );
 
     tl.fromTo(descRef.current,
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
-      "-=0.4"
+      { y: 12 },
+      { y: 0, duration: 0.6, ease: "power3.out" },
+      0.12
     );
 
     tl.fromTo(ctaRef.current,
@@ -153,7 +153,7 @@ export default function HeroSection() {
       <p
         ref={descRef}
         className="text-center max-w-lg mx-auto mb-8 md:mb-10 leading-[1.75] font-light px-2"
-        style={{ color: "rgba(255,255,255,0.45)", fontSize: "1rem", fontFamily: "Barlow, sans-serif", letterSpacing: "0.01em" }}
+        style={{ color: "rgba(255,255,255,0.65)", fontSize: "1rem", fontFamily: "Barlow, sans-serif", letterSpacing: "0.01em" }}
       >
         We transform ideas into scalable software, intelligent automations,
         <br className="hidden md:block" /> and digital products that drive real business growth.
@@ -197,7 +197,7 @@ export default function HeroSection() {
 
       {/* Scroll indicator — pushed to bottom via flex */}
       <div ref={scrollRef} className="mt-auto flex flex-col items-center gap-2.5">
-        <span className="text-[9px] tracking-[0.25em] uppercase" style={{ color: "rgba(255,255,255,0.25)", fontFamily: "Barlow, sans-serif" }}>Scroll</span>
+        <span className="text-[9px] tracking-[0.25em] uppercase" style={{ color: "rgba(255,255,255,0.65)", fontFamily: "Barlow, sans-serif" }}>Scroll</span>
         <div className="relative w-px h-10" style={{ background: "linear-gradient(to bottom, rgba(156,137,217,0.4), transparent)" }}>
           <div className="scroll-dot absolute top-0 left-1/2 -translate-x-1/2 w-[3px] h-[3px] rounded-full" style={{ background: "#9C89D9" }} />
         </div>

@@ -1,5 +1,13 @@
 export const CANONICAL_ORIGIN = "https://www.theaveniq.site";
 
+export const optimizeImageUrl = (url?: string) => {
+  if (!url) return "";
+  if (url.includes("res.cloudinary.com/") && url.includes("/image/upload/") && !url.includes("/f_auto")) {
+    return url.replace("/image/upload/", "/image/upload/f_auto,q_auto,w_1200/");
+  }
+  return url;
+};
+
 export const toCanonicalOrigin = (url: string) => {
   const normalized = url.replace(/^https:\/\/theaveniq\.site(?=\/|$)/, CANONICAL_ORIGIN);
   try {

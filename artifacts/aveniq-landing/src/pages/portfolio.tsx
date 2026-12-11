@@ -9,6 +9,7 @@ import { useProjects, Project } from "@/hooks/use-projects";
 import { getCaseStudyForProject } from "@/data/caseStudies";
 import SEOHead from "@/components/SEOHead";
 import RelatedContextGrid from "@/components/RelatedContextGrid";
+import { optimizeImageUrl } from "@/lib/ssr-head";
 
 // Inner card component to isolate markup and avoid type-widening dynamic jsx issues
 function ProjectCardInner({ proj, idx }: { proj: Project; idx: number }) {
@@ -46,7 +47,7 @@ function ProjectCardInner({ proj, idx }: { proj: Project; idx: number }) {
       <div className="h-64 relative bg-[#09090b] overflow-hidden shrink-0">
         {proj.imageUrl ? (
           <img
-            src={proj.imageUrl}
+            src={optimizeImageUrl(proj.imageUrl)}
             alt={proj.title}
             width={1200}
             height={675}

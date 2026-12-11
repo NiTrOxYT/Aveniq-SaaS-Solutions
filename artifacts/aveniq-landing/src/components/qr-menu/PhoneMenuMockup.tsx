@@ -104,7 +104,7 @@ export function PhoneMenuMockup({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.98 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
-                className="w-full py-2.5 px-3.5 rounded-xl bg-[#9A6548] text-[#FFFDF8] flex items-center justify-between text-xs font-medium shadow-sm"
+                className="w-full py-2.5 px-3.5 rounded-xl bg-[#7D4A30] text-[#FFFDF8] flex items-center justify-between text-xs font-medium shadow-sm"
               >
                 <div className="flex items-center gap-2">
                   <span className="w-5 h-5 rounded-full bg-[#FFFDF8]/20 flex items-center justify-center text-[10px] font-mono font-bold">
@@ -116,7 +116,7 @@ export function PhoneMenuMockup({
                 </div>
                 <div className="flex items-center gap-2 font-mono text-[11px]">
                   <span className="font-semibold">₹{totalPrice}</span>
-                  <span className="flex items-center gap-0.5 text-[10px] font-sans font-normal opacity-90">
+                  <span className="flex items-center gap-0.5 text-[10px] font-sans font-normal">
                     View order <ArrowRight className="w-3 h-3" />
                   </span>
                 </div>

@@ -41,8 +41,8 @@ export default function Footer() {
           <div className="grid grid-cols-2 md:grid-cols-5 gap-10 mb-16 text-left">
           {/* Column 1: Company details */}
           <div className="col-span-2 md:col-span-1 space-y-4">
-            <Link href="/" className="inline-block outline-none">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" fill="none" className="h-8 w-auto">
+            <Link href="/" aria-label="Aveniq Home" className="inline-block outline-none">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" fill="none" className="h-8 w-auto">
                 <defs>
                   <linearGradient id="logo_grad_footer" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#6750A4" />
@@ -118,7 +118,7 @@ export default function Footer() {
 
         
         {/* Footer Bottom Block */}
-        <div className="pt-8 border-t border-white/[0.04] flex flex-col sm:flex-row justify-between items-center text-xs text-white/30 font-light gap-4">
+        <div className="pt-8 border-t border-white/[0.04] flex flex-col sm:flex-row justify-between items-center text-xs text-white/60 font-light gap-4">
           <p>© 2026 Aveniq. All rights reserved.</p>
           <div className="flex gap-6 font-mono text-[10px]">
             <Link href="/trust/security-policy" className="hover:text-white transition-colors">Security Policy</Link>

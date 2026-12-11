@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useProjects } from "@/hooks/use-projects";
 import { getCaseStudyForProject } from "@/data/caseStudies";
+import { optimizeImageUrl } from "@/lib/ssr-head";
 
 interface LazyImageProps {
   src: string;
@@ -12,17 +13,13 @@ interface LazyImageProps {
   isLowPower: boolean;
 }
 
-function LazyImage({ src, alt, className, isLowPower }: LazyImageProps) {
+function LazyImage({ src, alt, className }: LazyImageProps) {
   const [visible, setVisible] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (isLowPower) {
-      setVisible(true);
-      return;
-    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -30,19 +27,19 @@ function LazyImage({ src, alt, className, isLowPower }: LazyImageProps) {
           observer.disconnect();
         }
       },
-      { rootMargin: "300px" }
+      { rootMargin: "200px" }
     );
     if (containerRef.current) {
       observer.observe(containerRef.current);
     }
     return () => observer.disconnect();
-  }, [isLowPower]);
+  }, []);
 
   return (
     <div ref={containerRef} className="w-full h-full bg-zinc-950/40 relative flex items-center justify-center overflow-hidden">
       {visible && !hasError ? (
         <img
-          src={src}
+          src={optimizeImageUrl(src)}
           alt={alt}
           width={1200}
           height={700}
@@ -219,7 +216,7 @@ export default function FeaturedWork() {
                   }
                 >
                   {/* Category Pill / Tag */}
-                  <span className="text-[10px] tracking-[0.2em] font-mono uppercase text-white/30 mb-3 block select-none">
+                  <span className="text-[10px] tracking-[0.2em] font-mono uppercase text-white/60 mb-3 block select-none">
                     {proj.tag}
                   </span>
 

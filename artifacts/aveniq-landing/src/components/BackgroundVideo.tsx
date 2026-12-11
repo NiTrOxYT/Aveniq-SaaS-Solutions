@@ -8,7 +8,8 @@ export default function BackgroundVideo() {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || typeof window === "undefined") return;
+    if (window.innerWidth < 768 || (navigator as any).connection?.saveData) return;
 
     const loadHeroVideo = () => {
       if (video.querySelector("source")) return; // Already loaded

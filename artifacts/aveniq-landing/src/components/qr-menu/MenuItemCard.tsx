@@ -29,7 +29,7 @@ export function MenuItemCard({ item, quantity, onAdd, onRemove }: MenuItemCardPr
               {item.name}
             </p>
             {item.isPopular && (
-              <span className="inline-flex items-center whitespace-nowrap shrink-0 px-1.5 py-0.5 text-[8px] font-mono leading-none uppercase bg-[#C98F6B]/15 text-[#9A6548] rounded font-medium tracking-tight">
+              <span className="inline-flex items-center whitespace-nowrap shrink-0 px-1.5 py-0.5 text-[8px] font-mono leading-none uppercase bg-[#C98F6B]/15 text-[#7D4A30] rounded font-medium tracking-tight">
                 Top Pick
               </span>
             )}
@@ -39,7 +39,7 @@ export function MenuItemCard({ item, quantity, onAdd, onRemove }: MenuItemCardPr
           </p>
           {item.tags && item.tags.length > 0 && (
             <div className="flex items-center gap-1.5 mt-1">
-              <span className="text-[8px] font-mono px-1.5 py-0.5 rounded bg-[#EFE7DA] text-[#766A5F]/90 font-medium">
+              <span className="text-[8px] font-mono px-1.5 py-0.5 rounded bg-[#EFE7DA] text-[#5C5047] font-medium">
                 {item.tags[0]}
               </span>
             </div>

@@ -54,7 +54,7 @@ export default function RelatedContextGrid({
           </h2>
           <p
             className={`text-base font-light leading-relaxed max-w-[60ch] ${
-              isLight ? "text-[#766A5F]" : "text-white/40"
+              isLight ? "text-[#5C5047]" : "text-white/65"
             }`}
           >
             {subheading}
@@ -107,7 +107,7 @@ export default function RelatedContextGrid({
                   </h3>
                   <p
                     className={`text-xs md:text-sm font-light leading-relaxed line-clamp-2 ${
-                      isLight ? "text-[#766A5F]" : "text-white/45"
+                      isLight ? "text-[#5C5047]" : "text-white/65"
                     }`}
                   >
                     {item.description}
