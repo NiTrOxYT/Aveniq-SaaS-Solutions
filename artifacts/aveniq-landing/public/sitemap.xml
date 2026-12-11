@@ -1,158 +1,176 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://theaveniq.site/</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/about</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/about</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/ai-automation-development</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/portfolio</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/saas-development</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/qr-menu</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/mobile-app-development</loc>
-    <lastmod>2026-08-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://theaveniq.site/custom-software-development</loc>
-    <lastmod>2026-08-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://theaveniq.site/web-development-company</loc>
-    <lastmod>2026-08-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://theaveniq.site/mvp-development</loc>
-    <lastmod>2026-08-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://theaveniq.site/startup-software-development</loc>
-    <lastmod>2026-08-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://theaveniq.site/ui-ux-design</loc>
-    <lastmod>2026-08-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://theaveniq.site/docs</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/qr-menu/pricing</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/architecture</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/ai-automation-development</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.theaveniq.site/saas-development</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.theaveniq.site/mobile-app-development</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.theaveniq.site/custom-software-development</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.theaveniq.site/web-development-company</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.theaveniq.site/mvp-development</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.theaveniq.site/startup-software-development</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.theaveniq.site/ui-ux-design</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.theaveniq.site/docs</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/playbooks</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/architecture</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/integrations</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/playbooks</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/best-practices</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/integrations</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/procurement</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/best-practices</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/developers</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/procurement</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.theaveniq.site/developers</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/tools/ai-roi-calculator</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/tools/ai-roi-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/tools/saas-cost-estimator</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/tools/saas-cost-estimator</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/articles</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/articles</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/articles/single-agent-vs-multi-agent-architectures</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/articles/single-agent-vs-multi-agent-architectures</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/trust/editorial-policy</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/trust/editorial-policy</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/trust/security-policy</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/trust/security-policy</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/trust/engineering-standards</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/trust/engineering-standards</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/contact</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/contact</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://theaveniq.site/start-project</loc>
-    <lastmod>2026-08-04</lastmod>
+    <loc>https://www.theaveniq.site/start-project</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>

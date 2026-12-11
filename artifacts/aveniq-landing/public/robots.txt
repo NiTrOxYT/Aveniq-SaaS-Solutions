@@ -1,7 +1,7 @@
-# Production robots.txt for theaveniq.site
-# Optimized for Googlebot, Bingbot, ClaudeBot, GPTBot, PerplexityBot
+# Production robots.txt for www.theaveniq.site
+# Search engines and AI agents/crawlers permitted on all public pages.
 
-User-agent: *
+User-agent: Googlebot
 Allow: /
 Disallow: /admin
 Disallow: /dashboard
@@ -10,5 +10,160 @@ Disallow: /api/
 Disallow: /private/
 Disallow: /drafts/
 
-# Specify Sitemap Location
-Sitemap: https://theaveniq.site/sitemap.xml
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+Disallow: /private/
+Disallow: /drafts/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+Disallow: /private/
+Disallow: /drafts/
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+Disallow: /private/
+Disallow: /drafts/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+Disallow: /private/
+Disallow: /drafts/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+Disallow: /private/
+Disallow: /drafts/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+Disallow: /private/
+Disallow: /drafts/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+Disallow: /private/
+Disallow: /drafts/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+Disallow: /private/
+Disallow: /drafts/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+Disallow: /private/
+Disallow: /drafts/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+Disallow: /private/
+Disallow: /drafts/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+Disallow: /private/
+Disallow: /drafts/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+Disallow: /private/
+Disallow: /drafts/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+Disallow: /private/
+Disallow: /drafts/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+Disallow: /private/
+Disallow: /drafts/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+Disallow: /private/
+Disallow: /drafts/
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+Disallow: /private/
+Disallow: /drafts/
+
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /sitemap.xml
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+Disallow: /private/
+Disallow: /drafts/
+
+# Sitemap & LLM Index
+Sitemap: https://www.theaveniq.site/sitemap.xml

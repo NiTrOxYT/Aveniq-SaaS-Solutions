@@ -1,0 +1,56 @@
+# Aveniq
+
+> Aveniq (https://www.theaveniq.site) is a software engineering agency in Kolkata, India specializing in custom SaaS platforms, enterprise AI automation systems (AI agents, RAG, Model Context Protocol / MCP), web and mobile app development, UI/UX design, and Aveniq QR Menu for cafés and restaurants.
+
+- Website: https://www.theaveniq.site/
+- Sitemap: https://www.theaveniq.site/sitemap.xml
+- Project Inquiries: hello@theaveniq.site
+- General Inquiries: info@theaveniq.site
+- Technical Support: support@theaveniq.site
+
+## Core Pages
+
+- [Home](https://www.theaveniq.site/): Overview of Aveniq's SaaS engineering, AI automation, selected work, and QR Menu product.
+- [About Aveniq](https://www.theaveniq.site/about): Agency overview, systems engineering collective, and delivery philosophy.
+- [Portfolio](https://www.theaveniq.site/portfolio): Selected client case studies, SaaS platforms, and web applications built by Aveniq.
+- [Start Your Project](https://www.theaveniq.site/start-project): Interactive project intake and scope estimation request form.
+- [Contact Aveniq](https://www.theaveniq.site/contact): Direct contact form and email channels for project, general, and support inquiries.
+
+## Products
+
+- [Aveniq QR Menu](https://www.theaveniq.site/qr-menu): Digital QR menu platform for cafés and restaurants with instant menu updates and no app download required.
+- [Aveniq QR Menu Pricing](https://www.theaveniq.site/qr-menu/pricing): Table-based subscription calculator and pricing plans for Aveniq QR Menu.
+
+## Engineering Services
+
+- [AI Automation Development](https://www.theaveniq.site/ai-automation-development): Custom AI agents, RAG pipelines, Model Context Protocol (MCP) servers, and workflow automation.
+- [SaaS Development](https://www.theaveniq.site/saas-development): Multi-tenant SaaS architecture, PostgreSQL/Supabase RLS, billing, and enterprise scale engineering.
+- [Mobile App Development](https://www.theaveniq.site/mobile-app-development): Native and cross-platform iOS and Android applications.
+- [Custom Software Development](https://www.theaveniq.site/custom-software-development): Tailored internal tools, CRMs, and enterprise operations systems.
+- [Web Development Company](https://www.theaveniq.site/web-development-company): High-performance React, Next.js, and full-stack web applications.
+- [MVP Development](https://www.theaveniq.site/mvp-development): Rapid product engineering to take startups from concept to launch.
+- [Startup Software Development](https://www.theaveniq.site/startup-software-development): Dedicated engineering partner for early-stage and scaling startups.
+- [UI/UX Design](https://www.theaveniq.site/ui-ux-design): Product design systems, interaction design, and high-conversion web interfaces.
+
+## Engineering Resources & Architecture
+
+- [Public Engineering Documentation](https://www.theaveniq.site/docs): Technical specs for RAG, MCP, AI agents, and API design.
+- [System Architecture Blueprints](https://www.theaveniq.site/architecture): System topologies, tech stack selections, and architectural trade-off analyses.
+- [Engineering & Delivery Playbooks](https://www.theaveniq.site/playbooks): Step-by-step execution playbooks for software delivery and cloud architecture.
+- [Public API & Cloud Integration Guides](https://www.theaveniq.site/integrations): Code samples, authentication patterns, retry strategies, and integration specs.
+- [Engineering Best Practices](https://www.theaveniq.site/best-practices): Internal code quality checklists, pull request protocols, testing matrices, and observability standards.
+- [Enterprise Procurement & Security Hub](https://www.theaveniq.site/procurement): Vendor evaluations, security questionnaires, SLA commitments, and technical capability statements.
+- [Developer Hub](https://www.theaveniq.site/developers): Open-source libraries, SDKs, boilerplates, and MCP integrations.
+
+## Interactive Tools
+
+- [AI ROI Calculator](https://www.theaveniq.site/tools/ai-roi-calculator): Estimate labor efficiency gains, cost savings, and payback period from AI automation.
+- [SaaS Cost & Timeline Estimator](https://www.theaveniq.site/tools/saas-cost-estimator): Model budget and delivery timeline based on SaaS feature scope and complexity.
+
+## Articles & Governance
+
+- [Technical Engineering Articles](https://www.theaveniq.site/articles): Index of architecture guides, benchmarks, and engineering deep dives.
+- [Single-Agent vs Multi-Agent Architectures](https://www.theaveniq.site/articles/single-agent-vs-multi-agent-architectures): Architectural trade-offs, production benchmarks, and LangGraph state machine patterns.
+- [Editorial Policy](https://www.theaveniq.site/trust/editorial-policy): Technical accuracy, peer review, and editorial governance standards.
+- [Security & Data Protection Policy](https://www.theaveniq.site/trust/security-policy): Secure SDLC, zero-trust architecture, encryption, and OWASP standards.
+- [Engineering Standards](https://www.theaveniq.site/trust/engineering-standards): Strict TypeScript safety, automated testing, zero-downtime deployment, and Core Web Vitals benchmarks.

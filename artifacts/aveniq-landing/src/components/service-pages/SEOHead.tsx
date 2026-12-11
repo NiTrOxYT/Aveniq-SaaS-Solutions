@@ -12,7 +12,8 @@ interface SEOHeadProps {
 export function SEOHead({ service }: SEOHeadProps) {
   useEffect(() => {
     const { seo, hero, faqs, schemaService, routePath } = service;
-    const siteUrl = "https://theaveniq.site";
+    const siteUrl = "https://www.theaveniq.site";
+    const canonicalUrl = seo.canonical.replace(/^https:\/\/theaveniq\.site(?=\/|$)/, siteUrl);
 
     // ── Helpers ──────────────────────────────────────────────────────────────
 
@@ -54,13 +55,13 @@ export function SEOHead({ service }: SEOHeadProps) {
     setMeta('meta[name="robots"]', 'name=robots', 'index, follow');
 
     // ── Canonical ─────────────────────────────────────────────────────────────
-    setLink("canonical", seo.canonical);
+    setLink("canonical", canonicalUrl);
 
     // ── Open Graph ────────────────────────────────────────────────────────────
     setMeta('meta[property="og:type"]', 'property=og:type', 'website');
     setMeta('meta[property="og:title"]', 'property=og:title', seo.title);
     setMeta('meta[property="og:description"]', 'property=og:description', seo.description);
-    setMeta('meta[property="og:url"]', 'property=og:url', seo.canonical);
+    setMeta('meta[property="og:url"]', 'property=og:url', canonicalUrl);
     setMeta('meta[property="og:image"]', 'property=og:image', seo.ogImage);
     setMeta('meta[property="og:site_name"]', 'property=og:site_name', 'Aveniq');
 
@@ -110,7 +111,7 @@ export function SEOHead({ service }: SEOHeadProps) {
         name: "Aveniq",
         url: siteUrl,
       },
-      url: seo.canonical,
+      url: canonicalUrl,
       areaServed: {
         "@type": "Country",
         name: "India",
@@ -142,7 +143,7 @@ export function SEOHead({ service }: SEOHeadProps) {
           "@type": "ListItem",
           position: 3,
           name: schemaService.name,
-          item: seo.canonical,
+          item: canonicalUrl,
         },
       ],
     };
@@ -179,7 +180,7 @@ export function SEOHead({ service }: SEOHeadProps) {
         name: "Aveniq",
         logo: `${siteUrl}/logo.png`,
       },
-      url: seo.canonical,
+      url: canonicalUrl,
       about: service.llmo.entities.map((e) => ({
         "@type": "Thing",
         name: e.name,

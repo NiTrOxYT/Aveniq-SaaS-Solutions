@@ -10,12 +10,15 @@ export interface SEOHeadProps {
   keywords?: string;
 }
 
+const toCanonicalOrigin = (url: string) =>
+  url.replace(/^https:\/\/theaveniq\.site(?=\/|$)/, "https://www.theaveniq.site");
+
 export default function SEOHead({
   title: initialTitle = "Aveniq — AI Software Development, Custom SaaS & Automation",
   description: initialDescription = "Aveniq is an enterprise AI software development company specializing in custom SaaS solutions, AI agents, RAG, workflow automation, and digital transformation.",
   canonical,
   ogType = "website",
-  ogImage: initialOgImage = "https://theaveniq.site/preview-og.jpg",
+  ogImage: initialOgImage = "https://www.theaveniq.site/preview-og.jpg",
   keywords = "AI development company, AI agents, custom SaaS development, enterprise software, workflow automation, RAG, MCP, Next.js, React, Node.js",
 }: SEOHeadProps) {
   useEffect(() => {
@@ -69,7 +72,9 @@ export default function SEOHead({
       setMetaTag("name", "twitter:image", ogImage);
 
       // Canonical link
-      const targetUrl = canonical || (typeof window !== "undefined" ? window.location.href : "");
+      const targetUrl = toCanonicalOrigin(
+        canonical || (typeof window !== "undefined" ? window.location.href : "")
+      );
       if (targetUrl) {
         let canonicalLink = document.querySelector<HTMLLinkElement>("link[rel='canonical']");
         if (!canonicalLink) {

@@ -6,6 +6,7 @@ import { useToast } from "@/hooks/use-toast";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackgroundEffects from "@/components/BackgroundEffects";
+import SEOHead from "@/components/SEOHead";
 
 // Zod schema for client-side form validation
 const contactSchema = z.object({
@@ -198,6 +199,11 @@ export default function ContactPage() {
 
   return (
     <div className="relative bg-black min-h-screen text-white selection:bg-[#6750A4] selection:text-white flex flex-col justify-between">
+      <SEOHead
+        title="Contact Aveniq — Start a Software or AI Automation Conversation"
+        description="Reach out to Aveniq for custom SaaS development, AI agents, technical support, or partnership inquiries."
+        canonical="https://www.theaveniq.site/contact"
+      />
       <BackgroundEffects />
       <Navbar />
 
