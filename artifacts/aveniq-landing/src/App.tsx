@@ -254,19 +254,15 @@ import { prefetchAllCoreRoutes } from "@/utils/prefetch";
 
 function App() {
   const [loading, setLoading] = useState(() => {
-    if (typeof window !== "undefined") {
-      try {
-        // Only show introductory screen on root homepage for fresh visitors
-        const isHomePage = window.location.pathname === "/";
-        const visited = sessionStorage.getItem("aveniq_visited");
-        if (!isHomePage || visited) {
-          return false;
-        }
-      } catch (e) {
-        return false;
-      }
+    if (typeof window === "undefined") return false;
+    try {
+      // Only show introductory screen on root homepage for fresh visitors
+      const isHomePage = window.location.pathname === "/";
+      const visited = sessionStorage.getItem("aveniq_visited");
+      return isHomePage && !visited;
+    } catch {
+      return false;
     }
-    return false;
   });
 
   useEffect(() => {
@@ -283,7 +279,7 @@ function App() {
 
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 500);
+    }, 1200);
 
     return () => clearTimeout(timer);
   }, [loading]);
