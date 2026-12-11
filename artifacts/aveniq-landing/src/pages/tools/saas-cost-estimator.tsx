@@ -55,7 +55,7 @@ export default function SaasCostEstimatorPage() {
       <SEOHead
         title="SaaS Development Cost & Timeline Estimator | Aveniq"
         description="Estimate software development budget, delivery timeline, and technical architecture specifications for your custom SaaS or enterprise platform."
-        canonical="https://theaveniq.site/tools/saas-cost-estimator"
+        canonical="https://www.theaveniq.site/tools/saas-cost-estimator"
       />
       <SchemaMarkup
         schema={[

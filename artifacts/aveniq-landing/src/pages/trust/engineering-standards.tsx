@@ -11,8 +11,8 @@ export default function EngineeringStandardsPage() {
     <div className="bg-black min-h-screen text-white selection:bg-[#6750A4]">
       <SEOHead
         title="Engineering Standards & Software Quality | Aveniq"
-        description="Learn about Aveniq's software architecture principles, automated testing rigor, CI/CD deployment pipelines, code review benchmarks, and SLA performance guarantees."
-        canonical="https://theaveniq.site/trust/engineering-standards"
+        description="Explore Aveniq's software architecture standards, automated testing rigor, CI/CD deployment pipelines, code review gates, and SLA guarantees."
+        canonical="https://www.theaveniq.site/trust/engineering-standards"
       />
       <SchemaMarkup
         schema={[
@@ -21,7 +21,7 @@ export default function EngineeringStandardsPage() {
             "@context": "https://schema.org",
             "@type": "WebPage",
             "name": "Engineering Standards",
-            "url": "https://theaveniq.site/trust/engineering-standards",
+            "url": "https://www.theaveniq.site/trust/engineering-standards",
             "publisher": organizationSchema,
           },
         ]}
@@ -43,7 +43,7 @@ export default function EngineeringStandardsPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           <div className="p-6 rounded-xl bg-zinc-950/80 border border-white/10">
             <Code2 className="w-6 h-6 text-[#9C89D9] mb-3" />
-            <h3 className="text-white font-medium text-lg mb-2">100% Strict Type Safety</h3>
+            <h2 className="text-white font-medium text-lg mb-2">100% Strict Type Safety</h2>
             <p className="text-white/60 text-xs leading-relaxed font-light">
               We mandate TypeScript strict mode, Zod runtime validation, and auto-generated API schema types to catch errors at compile time rather than production.
             </p>
@@ -51,7 +51,7 @@ export default function EngineeringStandardsPage() {
 
           <div className="p-6 rounded-xl bg-zinc-950/80 border border-white/10">
             <GitBranch className="w-6 h-6 text-[#9C89D9] mb-3" />
-            <h3 className="text-white font-medium text-lg mb-2">CI/CD Pipeline Rigor</h3>
+            <h2 className="text-white font-medium text-lg mb-2">CI/CD Pipeline Rigor</h2>
             <p className="text-white/60 text-xs leading-relaxed font-light">
               Every pull request triggers automated linting, unit tests, security scans, and preview deployments before merge approval by two peer senior engineers.
             </p>
@@ -59,7 +59,7 @@ export default function EngineeringStandardsPage() {
 
           <div className="p-6 rounded-xl bg-zinc-950/80 border border-white/10">
             <Zap className="w-6 h-6 text-[#9C89D9] mb-3" />
-            <h3 className="text-white font-medium text-lg mb-2">Sub-100ms Performance</h3>
+            <h2 className="text-white font-medium text-lg mb-2">Sub-100ms Performance</h2>
             <p className="text-white/60 text-xs leading-relaxed font-light">
               Database queries are indexed, vector search is cached, static pages are edge-rendered, and client assets pass strict Core Web Vitals audits.
             </p>

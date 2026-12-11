@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Sparkles, Folder, ArrowRight } from "lucide-react";
+import { Link, useLocation } from "wouter";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ServiceAtmosphere } from "@/components/service-pages/ServiceAtmosphere";
 import { useProjects, Project } from "@/hooks/use-projects";
+import { getCaseStudyForProject } from "@/data/caseStudies";
 import SEOHead from "@/components/SEOHead";
+import RelatedContextGrid from "@/components/RelatedContextGrid";
 
 // Inner card component to isolate markup and avoid type-widening dynamic jsx issues
 function ProjectCardInner({ proj, idx }: { proj: Project; idx: number }) {
@@ -45,7 +48,10 @@ function ProjectCardInner({ proj, idx }: { proj: Project; idx: number }) {
           <img
             src={proj.imageUrl}
             alt={proj.title}
+            width={1200}
+            height={675}
             loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-[1.025] transition-all duration-700"
           />
         ) : (
@@ -78,20 +84,48 @@ function ProjectCardInner({ proj, idx }: { proj: Project; idx: number }) {
               <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
             )}
           </div>
-          <h3 className="text-white font-medium text-xl mb-3 group-hover:text-[#9C89D9] transition-colors duration-300">
+          <h2 className="text-white font-medium text-xl mb-3 group-hover:text-[#9C89D9] transition-colors duration-300">
             {proj.title}
-          </h3>
+          </h2>
           <p className="text-white/45 text-sm font-light leading-relaxed max-w-[45ch]">
             {proj.desc}
           </p>
         </div>
 
-        {proj.link && (
-          <div className="mt-8 pt-6 border-t border-white/[0.04] flex items-center gap-2 text-xs font-semibold text-white/30 group-hover:text-white transition-colors duration-300">
-            Visit Project Site
-            <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform duration-300" />
-          </div>
-        )}
+        {(() => {
+          const study = getCaseStudyForProject(proj.title);
+          if (study) {
+            return (
+              <div className="mt-8 pt-6 border-t border-white/[0.04] flex items-center justify-between gap-4">
+                <Link
+                  href={`/case-studies/${study.slug}`}
+                  onClick={(e) => e.stopPropagation()}
+                  className="flex items-center gap-2 text-xs font-semibold text-[#9C89D9] hover:text-white transition-colors duration-300"
+                >
+                  <span>Read Case Study</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                {proj.link && (
+                  <a
+                    href={proj.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="text-[11px] font-mono text-white/40 hover:text-white transition-colors"
+                  >
+                    Live Site
+                  </a>
+                )}
+              </div>
+            );
+          }
+          return proj.link ? (
+            <div className="mt-8 pt-6 border-t border-white/[0.04] flex items-center gap-2 text-xs font-semibold text-white/30 group-hover:text-white transition-colors duration-300">
+              Visit Project Site
+              <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform duration-300" />
+            </div>
+          ) : null;
+        })()}
       </div>
     </>
   );
@@ -99,6 +133,7 @@ function ProjectCardInner({ proj, idx }: { proj: Project; idx: number }) {
 
 export default function PortfolioPage() {
   const { projects, loading } = useProjects();
+  const [, navigate] = useLocation();
   const reduce = useReducedMotion();
   const [filter, setFilter] = useState("All");
 
@@ -122,7 +157,7 @@ export default function PortfolioPage() {
       <SEOHead
         title="Our Portfolio — Selected Engineering Works & SaaS Deliveries"
         description="Browse our selected engineering works, custom SaaS platforms, AI automation systems, and mobile applications custom-built by Aveniq."
-        canonical="https://theaveniq.site/portfolio"
+        canonical="https://www.theaveniq.site/portfolio"
         keywords="Aveniq portfolio, software projects, SaaS case studies, AI automation works, mobile app designs"
       />
 
@@ -214,7 +249,7 @@ export default function PortfolioPage() {
           /* Empty state */
           <div className="py-24 text-center border border-white/[0.06] bg-white/[0.01] backdrop-blur-xl rounded-3xl p-12 w-full">
             <Folder className="w-10 h-10 text-white/20 mx-auto mb-4" />
-            <h3 className="text-white font-medium text-lg mb-2">No projects found</h3>
+            <h2 className="text-white font-medium text-lg mb-2">No projects found</h2>
             <p className="text-white/40 text-sm max-w-sm mx-auto leading-relaxed mb-6">
               There are no published projects in this category at the moment. Check back later or start a new inquiry.
             </p>
@@ -225,7 +260,14 @@ export default function PortfolioPage() {
             <AnimatePresence mode="wait">
               {filteredProjects.map((proj, i) => {
                 const cardClass = "group relative flex flex-col bg-[#070709] border border-white/[0.06] hover:border-white/[0.12] rounded-3xl overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-black/90 hover:-translate-y-1.5 cursor-pointer";
-                const handleOpen = () => proj.link && window.open(proj.link, "_blank", "noopener,noreferrer");
+                const study = getCaseStudyForProject(proj.title);
+                const handleOpen = () => {
+                  if (study) {
+                    navigate(`/case-studies/${study.slug}`);
+                  } else if (proj.link) {
+                    window.open(proj.link, "_blank", "noopener,noreferrer");
+                  }
+                };
 
                 if (reduce) {
                   return (
@@ -253,6 +295,31 @@ export default function PortfolioPage() {
           </div>
         )}
       </main>
+
+      <RelatedContextGrid
+        heading="Explore Core Engineering Capabilities"
+        subheading="Connect shipped production systems with the architectural blueprints and services behind them."
+        items={[
+          {
+            title: "SaaS Development",
+            description: "Multi-tenant platforms with PostgreSQL RLS isolation and enterprise SLAs.",
+            href: "/saas-development",
+            category: "Service",
+          },
+          {
+            title: "AI Automation Development",
+            description: "LLM agents, hybrid RAG retrieval, and Model Context Protocol workflows.",
+            href: "/ai-automation-development",
+            category: "Service",
+          },
+          {
+            title: "Original Cost-of-Retrieval Study",
+            description: "Read our production benchmark prerendering a Vite SPA to static edge HTML.",
+            href: "/articles/vite-spa-edge-prerendering-cost-of-retrieval",
+            category: "Guide",
+          },
+        ]}
+      />
 
       <Footer />
     </div>

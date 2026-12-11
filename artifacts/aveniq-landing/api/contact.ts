@@ -74,7 +74,7 @@ export default async function handler(req: any, res: any) {
   const origin = req.headers.origin || "";
   const allowed = isOriginAllowed(origin, req);
 
-  res.setHeader("Access-Control-Allow-Origin", allowed && origin ? origin : "https://theaveniq.site");
+  res.setHeader("Access-Control-Allow-Origin", allowed && origin ? origin : "https://www.theaveniq.site");
   res.setHeader("Access-Control-Allow-Headers", "authorization, x-client-info, apikey, content-type");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
 

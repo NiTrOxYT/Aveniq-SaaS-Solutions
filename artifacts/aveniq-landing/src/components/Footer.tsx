@@ -63,11 +63,13 @@ export default function Footer() {
           
           {/* Column 2: Studio */}
           <div>
-            <h4 className="text-white text-xs font-semibold uppercase tracking-wider font-mono mb-4">Studio</h4>
+            <p className="text-white text-xs font-semibold uppercase tracking-wider font-mono mb-4">Studio</p>
             <ul className="space-y-2.5 text-xs text-white/60 font-light">
               <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
-              <li><a href={location === "/" ? "#portfolio" : "/#portfolio"} className="hover:text-white transition-colors">Work</a></li>
+              <li><Link href="/about" className="hover:text-white transition-colors">About</Link></li>
+              <li><Link href="/portfolio" className="hover:text-white transition-colors">Portfolio & Case Studies</Link></li>
               <li><Link href="/qr-menu" className="hover:text-white transition-colors flex items-center gap-1.5">QR Menu <span className="text-[9px] font-mono px-1 rounded bg-[#6750A4]/30 text-[#C4B5FD]">MVP</span></Link></li>
+              <li><Link href="/qr-menu/pricing" className="hover:text-white transition-colors">QR Menu Pricing</Link></li>
               <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
               <li><Link href="/start-project" className="hover:text-white transition-colors">Start Your Project</Link></li>
             </ul>
@@ -75,21 +77,26 @@ export default function Footer() {
           
           {/* Column 3: Services (linked) */}
           <div>
-            <h4 className="text-white text-xs font-semibold uppercase tracking-wider font-mono mb-4">Services</h4>
+            <p className="text-white text-xs font-semibold uppercase tracking-wider font-mono mb-4">Services</p>
             <ul className="space-y-2.5 text-xs text-white/60 font-light">
               <li><Link href="/ai-automation-development" className="hover:text-white transition-colors">AI Automation</Link></li>
               <li><Link href="/saas-development" className="hover:text-white transition-colors">SaaS Development</Link></li>
               <li><Link href="/mobile-app-development" className="hover:text-white transition-colors">Mobile Apps</Link></li>
               <li><Link href="/custom-software-development" className="hover:text-white transition-colors">Custom Software</Link></li>
+              <li><Link href="/web-development-company" className="hover:text-white transition-colors">Web Development</Link></li>
+              <li><Link href="/mvp-development" className="hover:text-white transition-colors">MVP Development</Link></li>
+              <li><Link href="/startup-software-development" className="hover:text-white transition-colors">Startup Software</Link></li>
+              <li><Link href="/ui-ux-design" className="hover:text-white transition-colors">UI/UX Design</Link></li>
             </ul>
           </div>
 
           {/* Column 4: Trust & Tools */}
           <div>
-            <h4 className="text-white text-xs font-semibold uppercase tracking-wider font-mono mb-4">Trust & Tools</h4>
+            <p className="text-white text-xs font-semibold uppercase tracking-wider font-mono mb-4">Trust & Engineering</p>
             <ul className="space-y-2.5 text-xs text-white/60 font-light">
-              <li><Link href="/trust/editorial-policy" className="hover:text-white transition-colors">Editorial Policy</Link></li>
-              <li><Link href="/trust/security-policy" className="hover:text-white transition-colors">Security & Trust</Link></li>
+              <li><Link href="/docs" className="hover:text-white transition-colors">Engineering Docs</Link></li>
+              <li><Link href="/architecture" className="hover:text-white transition-colors">Architecture Blueprints</Link></li>
+              <li><Link href="/articles" className="hover:text-white transition-colors">Research Articles</Link></li>
               <li><Link href="/trust/engineering-standards" className="hover:text-white transition-colors">Engineering Standards</Link></li>
               <li><Link href="/tools/ai-roi-calculator" className="hover:text-white transition-colors">AI ROI Calculator</Link></li>
               <li><Link href="/tools/saas-cost-estimator" className="hover:text-white transition-colors">SaaS Estimator</Link></li>
@@ -99,7 +106,7 @@ export default function Footer() {
 
           {/* Column 5: Connect */}
           <div>
-            <h4 className="text-white text-xs font-semibold uppercase tracking-wider font-mono mb-4">Connect</h4>
+            <p className="text-white text-xs font-semibold uppercase tracking-wider font-mono mb-4">Connect</p>
             <div className="flex gap-4">
               <a href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="text-white/60 hover:text-white transition-colors"><Linkedin className="w-4 h-4" /></a>
               <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub" className="text-white/60 hover:text-white transition-colors"><Github className="w-4 h-4" /></a>

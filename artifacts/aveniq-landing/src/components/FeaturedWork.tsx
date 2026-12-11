@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { useProjects } from "@/hooks/use-projects";
+import { getCaseStudyForProject } from "@/data/caseStudies";
 
 interface LazyImageProps {
   src: string;
@@ -43,6 +44,8 @@ function LazyImage({ src, alt, className, isLowPower }: LazyImageProps) {
         <img
           src={src}
           alt={alt}
+          width={1200}
+          height={700}
           loading="lazy"
           decoding="async"
           onLoad={() => setIsLoaded(true)}
@@ -64,6 +67,7 @@ function LazyImage({ src, alt, className, isLowPower }: LazyImageProps) {
 
 export default function FeaturedWork() {
   const { projects } = useProjects();
+  const [, navigate] = useLocation();
   const reduce = useReducedMotion();
   const [isLowPower, setIsLowPower] = useState(false);
 
@@ -77,7 +81,12 @@ export default function FeaturedWork() {
     }
   }, []);
 
-  const handleCardClick = (link?: string) => {
+  const handleCardClick = (title: string, link?: string) => {
+    const study = getCaseStudyForProject(title);
+    if (study) {
+      navigate(`/case-studies/${study.slug}`);
+      return;
+    }
     if (link) {
       window.open(link, "_blank", "noopener,noreferrer");
     }
@@ -160,7 +169,7 @@ export default function FeaturedWork() {
               <CardDiv
                 key={proj.id}
                 {...cardProps}
-                onClick={() => handleCardClick(proj.link)}
+                onClick={() => handleCardClick(proj.title, proj.link)}
                 className={`${cardClass} ${hoverClass} cursor-pointer`}
               >
                 {/* Browser Mockup Image Container */}
@@ -224,12 +233,29 @@ export default function FeaturedWork() {
                     {proj.desc}
                   </p>
 
-                  {/* CTA View Project */}
-                  <div className="mt-auto">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#9C89D9] group-hover:text-white transition-colors duration-300 inline-flex items-center gap-1.5 group/cta">
-                      View Project 
-                      <ArrowRight className="w-3.5 h-3.5 transform group-hover/cta:translate-x-1 transition-transform duration-300" />
-                    </span>
+                  {/* CTA View Project / Case Study */}
+                  <div className="mt-auto flex items-center justify-between gap-4">
+                    {(() => {
+                      const study = getCaseStudyForProject(proj.title);
+                      if (study) {
+                        return (
+                          <Link
+                            href={`/case-studies/${study.slug}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-xs font-semibold uppercase tracking-wider text-[#9C89D9] group-hover:text-white transition-colors duration-300 inline-flex items-center gap-1.5 group/cta"
+                          >
+                            Read Case Study
+                            <ArrowRight className="w-3.5 h-3.5 transform group-hover/cta:translate-x-1 transition-transform duration-300" />
+                          </Link>
+                        );
+                      }
+                      return (
+                        <span className="text-xs font-semibold uppercase tracking-wider text-[#9C89D9] group-hover:text-white transition-colors duration-300 inline-flex items-center gap-1.5 group/cta">
+                          View Project
+                          <ArrowRight className="w-3.5 h-3.5 transform group-hover/cta:translate-x-1 transition-transform duration-300" />
+                        </span>
+                      );
+                    })()}
                   </div>
                 </div>
               </CardDiv>

@@ -13,6 +13,7 @@ export interface RelatedContextGridProps {
   items: ContextLink[];
   heading?: string;
   subheading?: string;
+  theme?: "dark" | "light";
 }
 
 const categoryIcons = {
@@ -30,20 +31,32 @@ export default function RelatedContextGrid({
   items,
   heading = "Explore Related Engineering Intelligence",
   subheading = "Deepen your knowledge across interconnected services, technologies, solutions, and architectural blueprints.",
+  theme = "dark",
 }: RelatedContextGridProps) {
   if (!items || items.length === 0) return null;
+  const isLight = theme === "light";
 
   return (
-    <section className="py-28 px-4 sm:px-6 relative z-10 border-t border-white/[0.04]">
+    <section
+      className={`py-24 px-4 sm:px-6 relative z-10 border-t ${
+        isLight ? "border-[#E4DBCF] bg-[#F7F3EC]" : "border-white/[0.04]"
+      }`}
+    >
       <div className="max-w-7xl mx-auto">
         <div className="mb-12 max-w-2xl">
-          <h3 
-            className="text-3xl md:text-4xl font-medium text-white mb-4 tracking-tight"
+          <h2
+            className={`text-3xl md:text-4xl font-medium mb-4 tracking-tight ${
+              isLight ? "text-[#332A24]" : "text-white"
+            }`}
             style={{ fontFamily: "'Instrument Serif', serif" }}
           >
             {heading}
-          </h3>
-          <p className="text-white/40 text-base font-light leading-relaxed max-w-[60ch]">
+          </h2>
+          <p
+            className={`text-base font-light leading-relaxed max-w-[60ch] ${
+              isLight ? "text-[#766A5F]" : "text-white/40"
+            }`}
+          >
             {subheading}
           </p>
         </div>
@@ -57,20 +70,46 @@ export default function RelatedContextGrid({
                 href={item.href}
                 onMouseEnter={() => prefetchRoute(item.href)}
                 onFocus={() => prefetchRoute(item.href)}
-                className="group p-6 rounded-2xl bg-white/[0.03] backdrop-blur-[20px] border border-white/[0.08] hover:border-white/[0.18] shadow-[0_30px_80px_rgba(0,0,0,0.35)] hover:-translate-y-1.5 transition-all duration-500 flex flex-col justify-between overflow-hidden"
+                className={`group p-6 rounded-2xl border transition-all duration-500 flex flex-col justify-between overflow-hidden ${
+                  isLight
+                    ? "bg-[#FFFDF8] border-[#E4DBCF] hover:border-[#9A6548]/40 shadow-xs"
+                    : "bg-white/[0.03] backdrop-blur-[20px] border-white/[0.08] hover:border-white/[0.18] shadow-[0_30px_80px_rgba(0,0,0,0.35)] hover:-translate-y-1.5"
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <span className="text-[9px] uppercase tracking-wider font-semibold text-[#9C89D9] flex items-center gap-1.5 bg-[#6750A4]/15 px-2.5 py-0.5 rounded-full border border-[#9C89D9]/15">
+                    <span
+                      className={`text-[9px] uppercase tracking-wider font-semibold flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border ${
+                        isLight
+                          ? "text-[#9A6548] bg-[#F7F3EC] border-[#E4DBCF]"
+                          : "text-[#9C89D9] bg-[#6750A4]/15 border-[#9C89D9]/15"
+                      }`}
+                    >
                       <Icon className="w-3 h-3" />
                       {item.category}
                     </span>
-                    <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
+                    <ArrowUpRight
+                      className={`w-4 h-4 transition-all duration-300 ${
+                        isLight
+                          ? "text-[#766A5F] group-hover:text-[#332A24]"
+                          : "text-white/30 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      }`}
+                    />
                   </div>
-                  <h4 className="text-white font-medium text-base mb-2 group-hover:text-[#9C89D9] transition-colors duration-300">
+                  <h3
+                    className={`font-medium text-base mb-2 transition-colors duration-300 ${
+                      isLight
+                        ? "text-[#332A24] group-hover:text-[#9A6548]"
+                        : "text-white group-hover:text-[#9C89D9]"
+                    }`}
+                  >
                     {item.title}
-                  </h4>
-                  <p className="text-white/45 text-xs md:text-sm font-light leading-relaxed line-clamp-2">
+                  </h3>
+                  <p
+                    className={`text-xs md:text-sm font-light leading-relaxed line-clamp-2 ${
+                      isLight ? "text-[#766A5F]" : "text-white/45"
+                    }`}
+                  >
                     {item.description}
                   </p>
                 </div>

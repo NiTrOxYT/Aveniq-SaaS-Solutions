@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { findPreviewForUrl } from "@/hooks/use-link-previews";
+import { recordSsrMeta, toCanonicalOrigin } from "@/lib/ssr-head";
 
 export interface SEOHeadProps {
   title?: string;
@@ -10,9 +11,6 @@ export interface SEOHeadProps {
   keywords?: string;
 }
 
-const toCanonicalOrigin = (url: string) =>
-  url.replace(/^https:\/\/theaveniq\.site(?=\/|$)/, "https://www.theaveniq.site");
-
 export default function SEOHead({
   title: initialTitle = "Aveniq — AI Software Development, Custom SaaS & Automation",
   description: initialDescription = "Aveniq is an enterprise AI software development company specializing in custom SaaS solutions, AI agents, RAG, workflow automation, and digital transformation.",
@@ -21,6 +19,18 @@ export default function SEOHead({
   ogImage: initialOgImage = "https://www.theaveniq.site/preview-og.jpg",
   keywords = "AI development company, AI agents, custom SaaS development, enterprise software, workflow automation, RAG, MCP, Next.js, React, Node.js",
 }: SEOHeadProps) {
+  if (typeof window === "undefined") {
+    recordSsrMeta({
+      title: initialTitle,
+      description: initialDescription,
+      canonical: toCanonicalOrigin(canonical || "https://www.theaveniq.site/"),
+      ogType,
+      ogImage: toCanonicalOrigin(initialOgImage),
+      keywords,
+      robots: "index, follow",
+    });
+  }
+
   useEffect(() => {
     try {
       // Check if custom preview image is assigned for this link/URL

@@ -59,12 +59,12 @@ export function PhoneMenuMockup({
         {/* Café Branding Header */}
         <div className="flex items-center justify-between border-b border-[#E4DBCF] pb-3 mb-3">
           <div>
-            <h3
+            <p
               className="text-[#332A24] font-serif text-xl font-normal tracking-tight"
               style={{ fontFamily: "'Instrument Serif', serif" }}
             >
               morning & co.
-            </h3>
+            </p>
             <p className="text-[10px] text-[#766A5F] font-light">Good morning • Artisanal Specialty Roasters</p>
           </div>
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#89947B]/15 border border-[#89947B]/30">

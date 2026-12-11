@@ -12,7 +12,7 @@ export default function EditorialPolicyPage() {
       <SEOHead
         title="Editorial Policy & Content Governance | Aveniq"
         description="Learn how Aveniq ensures technical accuracy, peer-reviewed engineering content, AI disclosure, and zero-spam quality standards across all publications."
-        canonical="https://theaveniq.site/trust/editorial-policy"
+        canonical="https://www.theaveniq.site/trust/editorial-policy"
       />
       <SchemaMarkup
         schema={[
@@ -21,7 +21,7 @@ export default function EditorialPolicyPage() {
             "@context": "https://schema.org",
             "@type": "WebPage",
             "name": "Editorial Policy",
-            "url": "https://theaveniq.site/trust/editorial-policy",
+            "url": "https://www.theaveniq.site/trust/editorial-policy",
             "publisher": organizationSchema,
           },
         ]}

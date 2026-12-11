@@ -1,6 +1,6 @@
 import * as fs from "fs";
 import * as path from "path";
-const domain = "https://theaveniq.site";
+const domain = "https://www.theaveniq.site";
 const currentDate = new Date().toISOString().split("T")[0];
 const routes = [
     // Homepage (1.0)

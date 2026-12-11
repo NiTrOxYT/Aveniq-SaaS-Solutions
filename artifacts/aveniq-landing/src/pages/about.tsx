@@ -2,6 +2,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Code2, Users, Cpu, ShieldCheck } from "lucide-react";
 import { useLocation } from "wouter";
 import SEOHead from "@/components/SEOHead";
+import SemanticAnswerBlocks from "@/components/SemanticAnswerBlocks";
+import RelatedContextGrid from "@/components/RelatedContextGrid";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -19,8 +21,8 @@ export default function AboutPage() {
     <div className="relative bg-black min-h-screen text-white selection:bg-[#6750A4] selection:text-white overflow-x-hidden">
       <SEOHead
         title="About Our Agency & Engineering Philosophy | Aveniq"
-        description="Aveniq is a premier software engineering agency building multi-tenant SaaS platforms, custom AI architectures, RAG pipelines, and high-performance digital systems."
-        canonical="https://theaveniq.site/about"
+        description="Aveniq is a software engineering agency building multi-tenant SaaS platforms, custom AI architectures, RAG pipelines, and scalable digital systems."
+        canonical="https://www.theaveniq.site/about"
         keywords="About Aveniq, software engineering agency, senior developers, custom SaaS architects, AI automation engineers, software delivery model"
       />
 
@@ -202,6 +204,84 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <SemanticAnswerBlocks
+        id="about-summary"
+        sectionLabel="Engineering Profile"
+        heading="About Aveniq: Team, Process & Technical Standards"
+        directAnswerTitle="Who Is Aveniq?"
+        directAnswer="Aveniq is a software engineering collective of senior systems architects, full-stack engineers, and cloud specialists with 5–10 years of scaling experience. Aveniq builds multi-tenant SaaS platforms, custom AI agents using Model Context Protocol, RAG pipelines, and HIPAA/GDPR-ready software systems."
+        stepsTitle="How Aveniq Executes Client Projects"
+        steps={[
+          "Define bounded domain architecture, data isolation rules, and technical specifications before coding.",
+          "Ship working increments in 2-week sprints with direct engineer communication and zero middle management.",
+          "Enforce strict TypeScript checking, peer code reviews, and end-to-end automated QA suites.",
+          "Deploy on serverless or containerized cloud infrastructure backed by audit trails and SLA guarantees.",
+        ]}
+        tableTitle="Aveniq Engineering Standards & Commitments"
+        tableCaption="Verified Aveniq team seniority, sprint cadence, security, and architecture standards"
+        tableHeaders={["Dimension", "Aveniq Standard", "Engineering Practice"]}
+        tableRows={[
+          {
+            metric: "Engineer Experience",
+            specification: "5–10 Years Seniority",
+            detail: "Every product is architected and built directly by senior systems engineers",
+          },
+          {
+            metric: "Delivery Cadence",
+            specification: "2-Week Sprints",
+            detail: "Working production increments shipped continuously over dedicated channels",
+          },
+          {
+            metric: "Database & Tenancy",
+            specification: "PostgreSQL & Supabase RLS",
+            detail: "Row-level tenant isolation and structured microservice boundaries",
+          },
+          {
+            metric: "Security & Compliance",
+            specification: "HIPAA / GDPR Aligned",
+            detail: "Audit trails, hardened configurations, and SLA-backed reliability",
+          },
+        ]}
+        includeSchema
+        canonicalUrl="https://www.theaveniq.site/about"
+        semanticConceptsTitle="Architectural & Delivery Philosophy"
+        semanticConcepts={[
+          {
+            concept: "Bounded Domain Engineering",
+            meaning: "Separating business modules, API contracts, and tenant boundaries cleanly so rapid feature iteration does not create brittle monoliths.",
+          },
+          {
+            concept: "Direct Senior-Engineer Execution",
+            meaning: "Clients collaborate directly with architects who write and review the production TypeScript, SQL, and cloud infrastructure.",
+          },
+        ]}
+      />
+
+      <RelatedContextGrid
+        heading="Explore Aveniq Engineering Hubs"
+        subheading="Inspect our architectural blueprints, live client case studies, and engineering standards."
+        items={[
+          {
+            title: "Engineering Standards",
+            description: "Strict TypeScript safety, automated QA suites, and deployment pipelines.",
+            href: "/trust/engineering-standards",
+            category: "Resource",
+          },
+          {
+            title: "System Architecture Blueprints",
+            description: "Multi-tenant SaaS topologies and distributed AI agent architectures.",
+            href: "/architecture",
+            category: "Guide",
+          },
+          {
+            title: "Portfolio & Case Studies",
+            description: "Live SaaS, CRM, and hospitality deployments with measured telemetry.",
+            href: "/portfolio",
+            category: "Solution",
+          },
+        ]}
+      />
 
       {/* Dynamic CTA */}
       <section className="py-32 px-6 relative z-10 border-t border-white/[0.04] text-center overflow-hidden">

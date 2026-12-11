@@ -11,6 +11,9 @@ import { Link, useLocation } from "wouter";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
+import SemanticAnswerBlocks from "@/components/SemanticAnswerBlocks";
+import RelatedContextGrid from "@/components/RelatedContextGrid";
+import { orgRef, websiteRef } from "@/components/SchemaMarkup";
 import { BotanicalDecorations } from "@/components/qr-menu/BotanicalDecorations";
 
 interface DurationOption {
@@ -115,7 +118,7 @@ export default function QRMenuPricingPage() {
       <SEOHead
         title="Aveniq QR Menu Pricing — Simple & Transparent Rates"
         description="Affordable digital café menus starting from just ₹9/table per day. One-time setup charges, 18% service fee, and 7-day free trial."
-        canonical="https://theaveniq.site/qr-menu/pricing"
+        canonical="https://www.theaveniq.site/qr-menu/pricing"
         keywords="Aveniq QR menu pricing, café digital menu cost, restaurant table QR pricing, QR code menu subscription"
       />
 
@@ -369,12 +372,12 @@ export default function QRMenuPricingPage() {
       <section className="py-12 sm:py-16 px-4 sm:px-6">
         <div className="max-w-3xl mx-auto">
           <div className="p-6 sm:p-8 rounded-3xl bg-[#FFFDF8] border border-[#E4DBCF] space-y-4">
-            <h3
+            <h2
               className="text-xl sm:text-2xl font-serif text-[#332A24]"
               style={{ fontFamily: "'Instrument Serif', serif" }}
             >
               Every plan includes everything:
-            </h3>
+            </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-[#332A24] font-light">
               {[
@@ -394,6 +397,116 @@ export default function QRMenuPricingPage() {
           </div>
         </div>
       </section>
+
+      <SemanticAnswerBlocks
+        id="qr-menu-pricing-breakdown"
+        theme="light"
+        sectionLabel="Pricing Reference"
+        heading="Aveniq QR Menu Rates & Plan Comparison"
+        directAnswerTitle="How Much Does Aveniq QR Menu Cost?"
+        directAnswer="Aveniq QR Menu is priced per table per day starting at ₹9/table/day on a 1-month plan and dropping to ₹6/table/day on a 12-month plan, plus an 18% service fee and one-time setup. Every plan starts with a 7-day free trial with no upfront payment."
+        stepsTitle="How to Calculate and Start Your Subscription"
+        steps={[
+          "Select your café's table count (between 1 and 200 tables) in the pricing calculator.",
+          "Pick a billing duration: 1 Month (30 days), 3 Months (90 days), 6 Months (180 days), or 12 Months (365 days).",
+          "Review the per-table rate, 18% service fee, and multi-month discount savings.",
+          "Start your 7-day free trial to test the digital menu live with your guests.",
+        ]}
+        tableTitle="Plan Rates by Billing Duration"
+        tableCaption="Official Aveniq QR Menu pricing tiers across 1, 3, 6, and 12 month plans"
+        tableHeaders={["Plan Duration", "Rate / Table / Day", "Billing Days & Tier"]}
+        tableRows={DURATION_OPTIONS.map((opt) => ({
+          metric: opt.label,
+          specification: `₹${opt.ratePerTablePerDay} / table / day`,
+          detail: `${opt.days} days • ${opt.badge || "Standard"}`,
+        }))}
+        includeSchema
+        canonicalUrl="https://www.theaveniq.site/qr-menu/pricing"
+        extraSchemas={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "@id": "https://www.theaveniq.site/qr-menu#product",
+            name: "Aveniq QR Menu",
+            description:
+              "Mobile-browser digital QR menu subscription for cafés and restaurants with sub-100ms loading, live price updates, and a 7-day free trial.",
+            brand: orgRef,
+            url: "https://www.theaveniq.site/qr-menu",
+            isPartOf: websiteRef,
+            offers: {
+              "@type": "AggregateOffer",
+              priceCurrency: "INR",
+              lowPrice: 6,
+              highPrice: 9,
+              offerCount: DURATION_OPTIONS.length,
+              offers: DURATION_OPTIONS.map((opt) => ({
+                "@type": "Offer",
+                name: `Aveniq QR Menu — ${opt.label}`,
+                price: opt.ratePerTablePerDay,
+                priceCurrency: "INR",
+                availability: "https://schema.org/InStock",
+                url: `https://www.theaveniq.site/start-project?service=qr-menu&tables=10&plan=${opt.id}&trial=7days`,
+                priceSpecification: {
+                  "@type": "UnitPriceSpecification",
+                  price: opt.ratePerTablePerDay,
+                  priceCurrency: "INR",
+                  unitText: "per table per day (plus 18% service fee & one-time setup)",
+                  referenceQuantity: {
+                    "@type": "QuantitativeValue",
+                    value: 1,
+                    unitCode: "DAY",
+                  },
+                },
+                potentialAction: {
+                  "@type": "OrderAction",
+                  target: {
+                    "@type": "EntryPoint",
+                    urlTemplate: `https://www.theaveniq.site/start-project?service=qr-menu&tables={tables}&plan=${opt.id}&trial=7days`,
+                    httpMethod: "GET",
+                  },
+                },
+              })),
+            },
+          },
+        ]}
+        semanticConceptsTitle="Pricing & Billing Clarifications"
+        semanticConcepts={[
+          {
+            concept: "Per-Table Daily Billing Model",
+            meaning: "Cafés pay only for active table count (1 to 200 tables), scaling from ₹9/table/day on 1-month plans down to ₹6/table/day on annual plans.",
+          },
+          {
+            concept: "Zero-Risk 7-Day Guest Trial",
+            meaning: "Launch your digitized menu and test live table scans with real café guests for 7 days before any subscription payment is charged.",
+          },
+        ]}
+      />
+
+      <RelatedContextGrid
+        theme="light"
+        heading="Related QR Menu & Hospitality Links"
+        subheading="Preview the interactive digital menu experience or inspect live hospitality case studies built by Aveniq."
+        items={[
+          {
+            title: "Aveniq QR Menu Overview",
+            description: "Interactive tabletop phone preview, botanical café UI, and live menu capabilities.",
+            href: "/qr-menu",
+            category: "Solution",
+          },
+          {
+            title: "Cafe Ordering & Billing Case Study",
+            description: "Live café ordering and billing deployment at menu.theaveniq.site.",
+            href: "/case-studies/cafe-ordering-billing-system",
+            category: "Solution",
+          },
+          {
+            title: "Cafe QR Menu SaaS Case Study",
+            description: "Cloud-scalable QR restaurant ordering platform at cafe.annex-consultancy.com.",
+            href: "/case-studies/cafe-qr-menu-system",
+            category: "Service",
+          },
+        ]}
+      />
 
       {/* Footer */}
       <Footer />

@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackgroundEffects from "@/components/BackgroundEffects";
 import SEOHead from "@/components/SEOHead";
+import RelatedContextGrid from "@/components/RelatedContextGrid";
 
 // Zod schema for client-side form validation
 const contactSchema = z.object({
@@ -253,7 +254,7 @@ export default function ContactPage() {
                         <div className="w-9 h-9 rounded-lg bg-white/[0.02] border border-white/[0.06] flex items-center justify-center">
                           <Icon className="w-4 h-4 text-[#9C89D9]" />
                         </div>
-                        <h3 className="font-semibold text-white text-sm">{card.title}</h3>
+                        <h2 className="font-semibold text-white text-sm">{card.title}</h2>
                       </div>
                       <button
                         onClick={() => handleCopyEmail(card.email)}
@@ -284,7 +285,7 @@ export default function ContactPage() {
                     <Check className="w-5 h-5 text-emerald-400" />
                   </div>
                   <div className="space-y-2">
-                    <h3 className="text-2xl font-semibold text-white">Message Sent</h3>
+                    <h2 className="text-2xl font-semibold text-white">Message Sent</h2>
                     <p className="text-white/50 text-sm leading-relaxed">
                       Thanks for reaching out. Our team will review your message and respond shortly.
                     </p>
@@ -463,6 +464,31 @@ export default function ContactPage() {
           </div>
         </div>
       </main>
+
+      <RelatedContextGrid
+        heading="Explore Aveniq Before We Meet"
+        subheading="Review our production case studies, custom SaaS capabilities, or QR menu pricing."
+        items={[
+          {
+            title: "Start Your Project",
+            description: "Submit structured scope, budget, and timeline specifications for a fast proposal.",
+            href: "/start-project",
+            category: "Solution",
+          },
+          {
+            title: "Portfolio & Case Studies",
+            description: "Inspect live client deployments across SaaS, CRM, and hospitality.",
+            href: "/portfolio",
+            category: "Solution",
+          },
+          {
+            title: "Aveniq QR Menu Pricing",
+            description: "Digital café menus starting at ₹6–₹9/table/day with a 7-day free trial.",
+            href: "/qr-menu/pricing",
+            category: "Tool",
+          },
+        ]}
+      />
 
       <Footer />
     </div>

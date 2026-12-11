@@ -83,12 +83,13 @@ export function LLMDecisionMatrix({ llmo }: LLMDecisionMatrixProps) {
 
             <div className="overflow-x-auto border border-white/[0.08] rounded-2xl bg-[#08080c]">
               <table className="w-full text-left border-collapse text-xs md:text-sm">
+                <caption className="sr-only">Architectural trade-offs comparison across standard and enterprise options</caption>
                 <thead>
                   <tr className="border-b border-white/[0.08] bg-white/[0.02]">
-                    <th className="p-4 font-mono text-white/50 uppercase tracking-wider">Decision Factor</th>
-                    <th className="p-4 font-mono text-white/50 uppercase tracking-wider">Option A (Standard)</th>
-                    <th className="p-4 font-mono text-white/50 uppercase tracking-wider">Option B (Enterprise)</th>
-                    <th className="p-4 font-mono text-[#9C89D9] uppercase tracking-wider">Aveniq Recommendation</th>
+                    <th scope="col" className="p-4 font-mono text-white/50 uppercase tracking-wider">Decision Factor</th>
+                    <th scope="col" className="p-4 font-mono text-white/50 uppercase tracking-wider">Option A (Standard)</th>
+                    <th scope="col" className="p-4 font-mono text-white/50 uppercase tracking-wider">Option B (Enterprise)</th>
+                    <th scope="col" className="p-4 font-mono text-[#9C89D9] uppercase tracking-wider">Aveniq Recommendation</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/[0.04]">

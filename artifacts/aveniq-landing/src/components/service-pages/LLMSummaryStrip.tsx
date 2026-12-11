@@ -4,9 +4,10 @@ import type { LLMOData } from "@/data/serviceData";
 
 interface LLMSummaryStripProps {
   llmo: LLMOData;
+  serviceName?: string;
 }
 
-export function LLMSummaryStrip({ llmo }: LLMSummaryStripProps) {
+export function LLMSummaryStrip({ llmo, serviceName }: LLMSummaryStripProps) {
   const reduce = useReducedMotion();
 
   if (!llmo) return null;
@@ -39,32 +40,32 @@ export function LLMSummaryStrip({ llmo }: LLMSummaryStripProps) {
           {/* Quick Answer (30 Words) & 100-Word Synthesis - Col 12/7 */}
           <div className="lg:col-span-7 space-y-6">
             
-            {/* Quick Answer (30 words) */}
-            <aside 
+            {/* Quick Answer (Direct Summary) */}
+            <article
               aria-label="Quick Answer"
               className="p-6 rounded-2xl bg-white/[0.02] border border-white/[0.08] hover:border-[#9C89D9]/40 transition-colors"
             >
               <div className="flex items-center gap-2 mb-3">
                 <FileText className="w-4 h-4 text-[#9C89D9]" />
-                <span className="text-xs font-mono uppercase tracking-wider text-white/50">
-                  Quick Answer (30-Word Summary)
-                </span>
+                <h3 className="text-xs font-mono uppercase tracking-wider text-white/60">
+                  {serviceName ? `What Is ${serviceName}?` : "Quick Answer (Direct Summary)"}
+                </h3>
               </div>
               <p className="text-white/90 text-sm md:text-base font-light leading-relaxed font-sans">
                 {llmo.quickAnswer}
               </p>
-            </aside>
+            </article>
 
             {/* 100-Word Synthesis & Executive Overview */}
-            <article 
+            <article
               aria-label="Comprehensive Synthesis"
               className="p-6 rounded-2xl bg-white/[0.01] border border-white/[0.06]"
             >
               <div className="flex items-center gap-2 mb-3">
                 <BookmarkCheck className="w-4 h-4 text-white/50" />
-                <span className="text-xs font-mono uppercase tracking-wider text-white/50">
-                  Executive Brief & Synthesis
-                </span>
+                <h3 className="text-xs font-mono uppercase tracking-wider text-white/60">
+                  {serviceName ? `How ${serviceName} Works` : "Executive Brief & Synthesis"}
+                </h3>
               </div>
               <p className="text-white/70 text-sm leading-relaxed font-sans mb-4">
                 {llmo.synthesis100}

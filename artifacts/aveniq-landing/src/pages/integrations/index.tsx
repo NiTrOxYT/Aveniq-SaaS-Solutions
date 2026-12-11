@@ -22,7 +22,7 @@ export default function IntegrationsPage() {
       <SEOHead
         title="Public API & Cloud Integration Guides | Aveniq"
         description="Developer integration guides and code patterns for OpenAI, Claude, Gemini, Supabase, Stripe, AWS, and Firebase."
-        canonical="https://theaveniq.site/integrations"
+        canonical="https://www.theaveniq.site/integrations"
       />
       <SchemaMarkup
         schema={[
@@ -31,7 +31,7 @@ export default function IntegrationsPage() {
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             "name": "Public API & Cloud Integration Guides",
-            "url": "https://theaveniq.site/integrations",
+            "url": "https://www.theaveniq.site/integrations",
           },
         ]}
       />
@@ -62,9 +62,9 @@ export default function IntegrationsPage() {
                   </span>
                   <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-white transition-colors" />
                 </div>
-                <h3 className="text-white font-medium text-lg mb-2 group-hover:text-[#9C89D9] transition-colors">
+                <h2 className="text-white font-medium text-lg mb-2 group-hover:text-[#9C89D9] transition-colors">
                   {item.title}
-                </h3>
+                </h2>
                 <p className="text-white/60 text-sm font-light leading-relaxed">
                   {item.desc}
                 </p>

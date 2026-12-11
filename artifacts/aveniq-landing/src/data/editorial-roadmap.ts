@@ -7,6 +7,7 @@ export interface EditorialTopic {
   month: number; // 1 to 12
   priority: "High" | "Medium";
   summary: string;
+  published?: boolean;
 }
 
 export const editorialClusters = [
@@ -21,6 +22,18 @@ export const editorialClusters = [
 ] as const;
 
 export const editorialTopics: EditorialTopic[] = [
+  // First-Party Research Benchmark
+  {
+    id: "research-01",
+    slug: "vite-spa-edge-prerendering-cost-of-retrieval",
+    title: "Reducing Cost of Retrieval: Prerendering a 29-Route Vite React SPA to Static Edge HTML",
+    cluster: "Best Practices",
+    targetWords: 2200,
+    month: 1,
+    priority: "High",
+    summary: "First-party benchmark from theaveniq.site measuring HTML payload, TTFB, crawler visibility, and build time before vs. after React 19 static prerendering on Vercel.",
+    published: true,
+  },
   // Cluster 1: AI Agents
   {
     id: "agent-01",
@@ -31,6 +44,7 @@ export const editorialTopics: EditorialTopic[] = [
     month: 1,
     priority: "High",
     summary: "Deep architectural comparison between monolithic AI agents and distributed multi-agent coordinator networks with memory persistence and tool calling benchmarks.",
+    published: true,
   },
   {
     id: "agent-02",

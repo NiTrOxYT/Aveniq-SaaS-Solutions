@@ -6,6 +6,7 @@ import { useToast } from "@/hooks/use-toast";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
+import SchemaMarkup, { organizationSchema, orgRef, websiteRef } from "@/components/SchemaMarkup";
 
 // Zod Schema for validation
 const projectSchema = z.object({
@@ -100,6 +101,47 @@ export default function StartProjectPage() {
         } catch (e) {
           setSource("Referral");
         }
+      }
+
+      // Pre-fill structured conversion parameters from pricing pages or AI agent links
+      const serviceParam = params.get("service");
+      const tablesParam = params.get("tables");
+      const planParam = params.get("plan");
+      const trialParam = params.get("trial");
+      const budgetParam = params.get("budget");
+      const timelineParam = params.get("timeline");
+
+      if (serviceParam === "qr-menu") {
+        setProjectType("Custom SaaS");
+        setBudgetRange(budgetParam || "Under ₹50,000");
+        setTimeline(timelineParam || "ASAP");
+        setContactMethod("Email");
+        const planNames: Record<string, string> = {
+          "1m": "1 Month (₹9/table/day)",
+          "3m": "3 Months (₹8/table/day)",
+          "6m": "6 Months (₹7.5/table/day)",
+          "12m": "12 Months (₹6/table/day)",
+        };
+        const details = [
+          "Aveniq QR Menu Inquiry",
+          tablesParam ? `Tables: ${tablesParam}` : null,
+          planParam ? `Plan: ${planNames[planParam] || planParam}` : null,
+          trialParam === "7days" ? "7-Day Free Trial requested" : null,
+        ]
+          .filter(Boolean)
+          .join(" • ");
+        setMessage(details);
+      } else if (serviceParam) {
+        const serviceMap: Record<string, string> = {
+          saas: "Custom SaaS",
+          "ai-automation": "AI Automation",
+          "mobile-app": "Mobile App",
+          web: "Website",
+          "internal-tool": "Internal Tool",
+        };
+        if (serviceMap[serviceParam]) setProjectType(serviceMap[serviceParam]);
+        if (budgetParam) setBudgetRange(budgetParam);
+        if (timelineParam) setTimeline(timelineParam);
       }
     }
 
@@ -322,29 +364,33 @@ export default function StartProjectPage() {
     <div className="relative min-h-screen bg-black text-white selection:bg-[#6750A4] selection:text-white overflow-x-hidden pt-12">
       <SEOHead
         title="Start Your Project | Aveniq — AI & Custom SaaS Development Partner"
-        description="Launch your software project with Aveniq. Define your specifications, select your budget range, and partner with senior systems architects to build custom SaaS & AI solutions."
-        canonical="https://theaveniq.site/start-project"
+        description="Launch your custom software, SaaS, or AI automation project with Aveniq. Share scope, budget, and timeline for a kickoff plan."
+        canonical="https://www.theaveniq.site/start-project"
         keywords="Start project, custom software development, hire SaaS engineers, hire AI agent developers, software project estimate, software kickoff"
       />
-      
-      {/* Schema breadcrumbs for SEO / LLM / GEO */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+      <SchemaMarkup
+        schema={[
+          organizationSchema,
+          {
             "@context": "https://schema.org",
             "@type": "ContactPage",
-            "name": "Start Your Project",
-            "description": "Custom project discovery and kickoff contact portal for Aveniq Software Solutions.",
-            "url": "https://theaveniq.site/start-project",
-            "provider": {
-              "@type": "LocalBusiness",
-              "name": "Aveniq",
-              "email": "hello@theaveniq.site",
-              "url": "https://theaveniq.site"
-            }
-          })
-        }}
+            "@id": "https://www.theaveniq.site/start-project#contactpage",
+            name: "Start Your Project",
+            description: "Custom project discovery and kickoff intake portal for Aveniq.",
+            url: "https://www.theaveniq.site/start-project",
+            isPartOf: websiteRef,
+            mainEntity: orgRef,
+            potentialAction: {
+              "@type": "CommunicateAction",
+              target: {
+                "@type": "EntryPoint",
+                urlTemplate: "https://www.theaveniq.site/api/start-project",
+                httpMethod: "POST",
+                contentType: "application/json",
+              },
+            },
+          },
+        ]}
       />
 
       <Navbar />
@@ -364,7 +410,7 @@ export default function StartProjectPage() {
 
             {/* Next Steps Info */}
             <div className="text-left bg-white/[0.02] border border-white/[0.04] rounded-2xl p-6 mb-10 max-w-md mx-auto">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-white mb-4">What happens next?</h4>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-4">What happens next?</h3>
               <ul className="space-y-3.5 text-xs text-white/50 font-light leading-relaxed">
                 <li className="flex items-start gap-2.5">
                   <span className="text-white font-mono">1.</span>
@@ -424,18 +470,18 @@ export default function StartProjectPage() {
 
               {/* Why Work With Aveniq */}
               <div className="mb-12">
-                <h3 className="text-xs font-mono uppercase tracking-widest text-[#9C89D9]/80 mb-6">Why Aveniq</h3>
+                <h2 className="text-xs font-mono uppercase tracking-widest text-[#9C89D9]/80 mb-6">Why Aveniq</h2>
                 <div className="space-y-4">
                   <div className="p-5 rounded-2xl border border-white/[0.04] bg-white/[0.01]">
-                    <h4 className="text-sm font-semibold text-white mb-1">Strategy First</h4>
+                    <h3 className="text-sm font-semibold text-white mb-1">Strategy First</h3>
                     <p className="text-white/40 text-xs leading-relaxed font-light">Every project begins with a technical and business discovery session.</p>
                   </div>
                   <div className="p-5 rounded-2xl border border-white/[0.04] bg-white/[0.01]">
-                    <h4 className="text-sm font-semibold text-white mb-1">Built For Scale</h4>
+                    <h3 className="text-sm font-semibold text-white mb-1">Built For Scale</h3>
                     <p className="text-white/40 text-xs leading-relaxed font-light">Architecture designed for growth, performance, and security.</p>
                   </div>
                   <div className="p-5 rounded-2xl border border-white/[0.04] bg-white/[0.01]">
-                    <h4 className="text-sm font-semibold text-white mb-1">Fast Execution</h4>
+                    <h3 className="text-sm font-semibold text-white mb-1">Fast Execution</h3>
                     <p className="text-white/40 text-xs leading-relaxed font-light">Rapid delivery cycles without compromising quality.</p>
                   </div>
                 </div>
@@ -443,26 +489,26 @@ export default function StartProjectPage() {
 
               {/* Process Timeline */}
               <div>
-                <h3 className="text-xs font-mono uppercase tracking-widest text-[#9C89D9]/80 mb-6">Consultation Process</h3>
+                <h2 className="text-xs font-mono uppercase tracking-widest text-[#9C89D9]/80 mb-6">Consultation Process</h2>
                 <div className="relative pl-6 border-l border-white/[0.06] space-y-8 ml-2">
                   <div className="relative">
                     <span className="absolute -left-[29px] top-1.5 w-1.5 h-1.5 rounded-full bg-[#9C89D9]" />
-                    <h4 className="text-[10px] font-mono uppercase tracking-wider text-white/30 mb-0.5">01</h4>
+                    <span className="block text-[10px] font-mono uppercase tracking-wider text-white/30 mb-0.5">01</span>
                     <p className="text-sm font-medium text-white">Discovery Call</p>
                   </div>
                   <div className="relative">
                     <span className="absolute -left-[29px] top-1.5 w-1.5 h-1.5 rounded-full bg-white/20" />
-                    <h4 className="text-[10px] font-mono uppercase tracking-wider text-white/30 mb-0.5">02</h4>
+                    <span className="block text-[10px] font-mono uppercase tracking-wider text-white/30 mb-0.5">02</span>
                     <p className="text-sm font-medium text-white">Project Planning</p>
                   </div>
                   <div className="relative">
                     <span className="absolute -left-[29px] top-1.5 w-1.5 h-1.5 rounded-full bg-white/20" />
-                    <h4 className="text-[10px] font-mono uppercase tracking-wider text-white/30 mb-0.5">03</h4>
+                    <span className="block text-[10px] font-mono uppercase tracking-wider text-white/30 mb-0.5">03</span>
                     <p className="text-sm font-medium text-white">Proposal & Roadmap</p>
                   </div>
                   <div className="relative">
                     <span className="absolute -left-[29px] top-1.5 w-1.5 h-1.5 rounded-full bg-white/20" />
-                    <h4 className="text-[10px] font-mono uppercase tracking-wider text-white/30 mb-0.5">04</h4>
+                    <span className="block text-[10px] font-mono uppercase tracking-wider text-white/30 mb-0.5">04</span>
                     <p className="text-sm font-medium text-white">Development Kickoff</p>
                   </div>
                 </div>
@@ -502,7 +548,7 @@ export default function StartProjectPage() {
 
                   {/* Section 1: Contact Details */}
                   <div className="space-y-4">
-                    <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/30">01. Primary Information</h3>
+                    <h2 className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/30">01. Primary Information</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="name" className="block text-xs font-semibold uppercase tracking-wider text-white/50 mb-2">Full Name</label>
@@ -537,7 +583,7 @@ export default function StartProjectPage() {
 
                   {/* Section 2: Context */}
                   <div className="space-y-4">
-                    <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/30">02. Context</h3>
+                    <h2 className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/30">02. Context</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="company" className="block text-xs font-semibold uppercase tracking-wider text-white/50 mb-2">Company Name</label>
@@ -622,7 +668,7 @@ export default function StartProjectPage() {
 
                   {/* Section 3: Budget & Timeline */}
                   <div className="space-y-4">
-                    <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/30">03. Project Details</h3>
+                    <h2 className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/30">03. Project Details</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="budgetRange" className="block text-xs font-semibold uppercase tracking-wider text-white/50 mb-2">Estimated Project Budget *</label>
@@ -678,7 +724,7 @@ export default function StartProjectPage() {
 
                   {/* Section 4: Project Description */}
                   <div className="space-y-4">
-                    <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/30">04. Engagement Details</h3>
+                    <h2 className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/30">04. Engagement Details</h2>
                     <div className="grid grid-cols-1 gap-4">
                       <div>
                         <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wider text-white/50 mb-2">Project Description</label>

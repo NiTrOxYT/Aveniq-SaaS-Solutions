@@ -19,6 +19,7 @@ import { LLMSummaryStrip } from "./LLMSummaryStrip";
 import { LLMDecisionMatrix } from "./LLMDecisionMatrix";
 import { LLMArchitectureSection } from "./LLMArchitectureSection";
 import type { ServiceConfig } from "@/data/serviceData";
+import { getServiceLLMO } from "@/data/serviceData";
 
 interface ServiceLayoutProps {
   service: ServiceConfig;
@@ -30,6 +31,8 @@ interface ServiceLayoutProps {
  * Includes a scroll-progress indicator matching Aveniq OS aesthetic.
  */
 export function ServiceLayout({ service }: ServiceLayoutProps) {
+  const llmo = getServiceLLMO(service);
+
   // Scroll-to-top on route change
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -121,19 +124,19 @@ export function ServiceLayout({ service }: ServiceLayoutProps) {
         <nav aria-label="Breadcrumb" className="sr-only">
           <ol>
             <li><a href="/">Home</a></li>
-            <li><a href="/services">Services</a></li>
+            <li><a href="/#services">Services</a></li>
             <li aria-current="page">{service.schemaService.name}</li>
           </ol>
         </nav>
 
         <ServiceHero service={service} />
-        {service.llmo && <LLMSummaryStrip llmo={service.llmo} />}
+        <LLMSummaryStrip llmo={llmo} serviceName={service.schemaService.name} />
         <ServiceOverview service={service} />
         <WhyAveniqService />
-        {service.llmo && <LLMDecisionMatrix llmo={service.llmo} />}
+        <LLMDecisionMatrix llmo={llmo} />
         <ProcessTimeline />
         <TechStack service={service} />
-        {service.llmo && <LLMArchitectureSection llmo={service.llmo} />}
+        <LLMArchitectureSection llmo={llmo} />
         <IndustriesServed />
         <ServicePortfolio service={service} />
         <Testimonials />

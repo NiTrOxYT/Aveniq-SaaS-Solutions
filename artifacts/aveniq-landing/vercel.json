@@ -1,11 +1,43 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/qr-menu-pricing",
+      "destination": "/qr-menu/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/book-demo",
+      "destination": "/start-project",
+      "permanent": true
+    }
+  ],
   "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(sitemap\\.xml|robots\\.txt|llms\\.txt|llms-full\\.txt|pricing\\.json)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://cdn.jsdelivr.net https://res.cloudinary.com https://*.cloudinary.com https://vgwazefismdjovobdxay.supabase.co https://*.supabase.co; media-src 'self' blob: data:; connect-src 'self' https://vgwazefismdjovobdxay.supabase.co wss://vgwazefismdjovobdxay.supabase.co https://*.supabase.co; frame-ancestors 'none'; object-src 'none';"
+          "value": "default-src 'self'; upgrade-insecure-requests; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://cdn.jsdelivr.net https://cdn.simpleicons.org https://res.cloudinary.com https://*.cloudinary.com https://vgwazefismdjovobdxay.supabase.co https://*.supabase.co; media-src 'self' blob: data:; connect-src 'self' https://vgwazefismdjovobdxay.supabase.co wss://vgwazefismdjovobdxay.supabase.co https://*.supabase.co; frame-ancestors 'none'; object-src 'none';"
         },
         {
           "key": "Strict-Transport-Security",

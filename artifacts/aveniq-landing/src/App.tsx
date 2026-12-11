@@ -17,6 +17,8 @@ import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 
 import SEOHead from "@/components/SEOHead";
+import SemanticAnswerBlocks from "@/components/SemanticAnswerBlocks";
+import RelatedContextGrid from "@/components/RelatedContextGrid";
 
 // Page routes dynamic imports
 const AboutPage = lazy(() => import("@/pages/about"));
@@ -63,6 +65,7 @@ const ProcurementPage = lazy(() => import("@/pages/procurement/index"));
 // Phase 9 Technical Thought Leadership Pages
 const ArticlesIndexPage = lazy(() => import("@/pages/articles/index"));
 const ArticleSlugPage = lazy(() => import("@/pages/articles/[slug]"));
+const CaseStudyPage = lazy(() => import("@/pages/case-studies/[slug]"));
 
 function LoadingScreen() {
   const [progress, setProgress] = useState(0);
@@ -181,8 +184,8 @@ function HomePage() {
     <div className="relative bg-black min-h-screen text-white selection:bg-[#6750A4] selection:text-white">
       <SEOHead
         title="Aveniq — Custom SaaS Platforms & Enterprise AI Automation Systems"
-        description="Aveniq is a premium software agency building high-performance SaaS applications, custom enterprise AI agents, and RAG pipelines for startups and enterprise platforms."
-        canonical="https://theaveniq.site"
+        description="Aveniq builds custom SaaS platforms, enterprise AI agents, RAG pipelines, web and mobile apps, and Aveniq QR Menu."
+        canonical="https://www.theaveniq.site/"
         keywords="AI software development, custom SaaS development, enterprise software, AI agents, workflow automation, RAG systems, model context protocol, software engineering, Aveniq"
       />
       <BackgroundVideo />
@@ -196,6 +199,108 @@ function HomePage() {
         <FeaturedWork />
         <QRMenuPromo />
         <WhyAveniq />
+        <SemanticAnswerBlocks
+          id="aveniq-overview"
+          sectionLabel="Engineering Summary"
+          heading="How Aveniq Designs and Delivers Production Software"
+          directAnswerTitle="What Does Aveniq Build?"
+          directAnswer="Aveniq is a software engineering agency in Kolkata, India that builds custom multi-tenant SaaS platforms, enterprise AI automation systems (AI agents, RAG pipelines, and Model Context Protocol servers), web and mobile applications, and Aveniq QR Menu for modern cafés and restaurants."
+          stepsTitle="How Aveniq Ships Production Systems"
+          steps={[
+            "Scope domain boundaries, PostgreSQL/Supabase RLS data isolation, and system architecture specifications.",
+            "Deliver working software increments in disciplined 2-week engineering sprints with direct senior engineer collaboration.",
+            "Verify reliability with strict TypeScript type safety, end-to-end integration suites, and peer code reviews.",
+            "Deploy on serverless or containerized cloud infrastructure with zero-downtime releases and SLA monitoring.",
+          ]}
+          tableTitle="Aveniq Engineering & Delivery Benchmarks"
+          tableCaption="Verified Aveniq engineering specifications and delivery standards"
+          tableHeaders={["Capability", "Benchmark / Standard", "Production Implementation"]}
+          tableRows={[
+            {
+              metric: "Delivered Software",
+              specification: "50+ Products Shipped",
+              detail: "SaaS platforms, AI automation pipelines, mobile apps, and internal business systems",
+            },
+            {
+              metric: "Platform Reliability",
+              specification: "99.9% Uptime SLA",
+              detail: "Zero-downtime deployment pipelines, audit trails, and automated error recovery",
+            },
+            {
+              metric: "Speed & Efficiency",
+              specification: "3× Avg. Performance",
+              detail: "Edge-cached web architectures, strict TypeScript, and optimized database queries",
+            },
+            {
+              metric: "Multi-Tenant Security",
+              specification: "PostgreSQL RLS + GDPR/HIPAA",
+              detail: "Row-level tenant isolation, encrypted transport, and OWASP-aligned secure SDLC",
+            },
+          ]}
+          includeSchema
+          canonicalUrl="https://www.theaveniq.site/"
+          semanticConceptsTitle="Problem-to-Solution Engineering Context"
+          semanticConcepts={[
+            {
+              concept: "Multi-Tenant SaaS Isolation",
+              meaning: "Preventing cross-customer data leaks in shared cloud software using PostgreSQL Row-Level Security (RLS) and scoped service layers.",
+            },
+            {
+              concept: "Enterprise RAG & Model Context Protocol (MCP)",
+              meaning: "Connecting LLMs to private company knowledge bases and external tools with deterministic JSON schemas instead of ungrounded chat prompts.",
+            },
+            {
+              concept: "Legacy Operations Modernization",
+              meaning: "Replacing manual spreadsheets, email handoffs, and fragmented tools with unified internal dashboards and automated workflow pipelines.",
+            },
+            {
+              concept: "Hospitality Digital Menus (Aveniq QR Menu)",
+              meaning: "Eliminating menu reprinting costs for cafés and restaurants with instant mobile-browser QR menus and real-time item availability.",
+            },
+          ]}
+        />
+        <RelatedContextGrid
+          heading="Engineering Knowledge Hub"
+          subheading="Explore Aveniq's interconnected architecture blueprints, production case studies, technical documentation, and interactive estimators."
+          items={[
+            {
+              title: "Engineering Documentation",
+              description: "Technical specs for RAG pipelines, MCP tool integration, and scalable API design.",
+              href: "/docs",
+              category: "Resource",
+            },
+            {
+              title: "System Architecture Blueprints",
+              description: "Multi-tenant SaaS topologies, agentic AI workflows, and trade-off analyses.",
+              href: "/architecture",
+              category: "Guide",
+            },
+            {
+              title: "Verified Case Studies",
+              description: "Inspect live deployments and endpoint telemetry across SaaS and hospitality systems.",
+              href: "/portfolio",
+              category: "Solution",
+            },
+            {
+              title: "Original Research & Benchmarks",
+              description: "First-party studies on edge prerendering, Cost of Retrieval, and multi-agent systems.",
+              href: "/articles",
+              category: "Guide",
+            },
+            {
+              title: "Delivery Playbooks",
+              description: "Step-by-step execution playbooks used by Aveniq engineering delivery leads.",
+              href: "/playbooks",
+              category: "Guide",
+            },
+            {
+              title: "Aveniq QR Menu & Pricing",
+              description: "Digital café menus starting at ₹6–₹9/table/day with a 7-day free guest trial.",
+              href: "/qr-menu",
+              category: "Solution",
+            },
+          ]}
+        />
         <CTASection />
       </main>
 
@@ -313,9 +418,7 @@ function App() {
           </Suspense>
         </Route>
         <Route path="/qr-menu-pricing">
-          <Suspense fallback={<SimplePageLoader />}>
-            <QRMenuPricingPage />
-          </Suspense>
+          <Redirect to="/qr-menu/pricing" />
         </Route>
         <Route path="/book-demo">
           <Redirect to="/start-project" />
@@ -462,6 +565,11 @@ function App() {
         <Route path="/articles/:slug">
           <Suspense fallback={<SimplePageLoader />}>
             <ArticleSlugPage />
+          </Suspense>
+        </Route>
+        <Route path="/case-studies/:slug">
+          <Suspense fallback={<SimplePageLoader />}>
+            <CaseStudyPage />
           </Suspense>
         </Route>
 

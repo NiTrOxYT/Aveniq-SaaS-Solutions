@@ -24,7 +24,7 @@ const DEFAULT_PREVIEWS: LinkPreviewItem[] = [
   {
     id: "default-home",
     url: "https://www.theaveniq.site/",
-    imageUrl: "https://theaveniq.site/preview-og.jpg",
+    imageUrl: "https://www.theaveniq.site/preview-og.jpg",
     title: "Aveniq — AI Software Development & Custom SaaS",
     description: "Enterprise AI software development company specializing in custom SaaS solutions, AI agents, and digital transformation.",
     updatedAt: new Date().toISOString(),

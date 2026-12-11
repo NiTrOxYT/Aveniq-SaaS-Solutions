@@ -40,7 +40,7 @@ export default function PlaybooksPage() {
       <SEOHead
         title="Actionable Engineering & Implementation Playbooks | Aveniq"
         description="Explore Aveniq's engineering playbooks for Enterprise AI Implementation, Startup MVP Execution, Cloud Migration, and API Design."
-        canonical="https://theaveniq.site/playbooks"
+        canonical="https://www.theaveniq.site/playbooks"
       />
       <SchemaMarkup
         schema={[
@@ -49,7 +49,7 @@ export default function PlaybooksPage() {
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             "name": "Actionable Engineering Playbooks",
-            "url": "https://theaveniq.site/playbooks",
+            "url": "https://www.theaveniq.site/playbooks",
           },
         ]}
       />
@@ -80,9 +80,9 @@ export default function PlaybooksPage() {
                   </span>
                   <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-white transition-colors" />
                 </div>
-                <h3 className="text-white font-medium text-lg mb-2 group-hover:text-[#9C89D9] transition-colors">
+                <h2 className="text-white font-medium text-lg mb-2 group-hover:text-[#9C89D9] transition-colors">
                   {pb.title}
-                </h3>
+                </h2>
                 <p className="text-white/60 text-sm font-light leading-relaxed">
                   {pb.description}
                 </p>

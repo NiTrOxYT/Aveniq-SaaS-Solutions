@@ -161,9 +161,9 @@ const aiAutomation: ServiceConfig = {
   routePath: "/ai-automation-development",
   seo: {
     title: "AI Automation Development Services | Aveniq",
-    description: "Build intelligent AI automation systems that reduce manual effort by 80%. Custom LLM integrations, workflow automation, and agent pipelines built by senior engineers.",
-    canonical: "https://theaveniq.site/ai-automation-development",
-    ogImage: "https://theaveniq.site/og/ai-automation.png",
+    description: "Build AI automation systems that cut manual work by 80%. Custom LLM integrations, RAG pipelines, and agents by senior engineers.",
+    canonical: "https://www.theaveniq.site/ai-automation-development",
+    ogImage: "https://www.theaveniq.site/og/ai-automation.png",
   },
   llmo: {
     quickAnswer: "AI Automation replaces repetitive business decisions with intelligent software pipelines powered by LLMs, RAG, and autonomous agent loops to decrease operational overhead and error rates.",
@@ -370,9 +370,9 @@ const saasDevelopment: ServiceConfig = {
   routePath: "/saas-development",
   seo: {
     title: "SaaS Development Company | Custom SaaS Platform | Aveniq",
-    description: "Build scalable SaaS platforms from scratch. Multi-tenant architecture, subscription billing, admin dashboards, and enterprise-grade security. Ship your SaaS in 90 days.",
-    canonical: "https://theaveniq.site/saas-development",
-    ogImage: "https://theaveniq.site/og/saas-development.png",
+    description: "Build scalable multi-tenant SaaS platforms with subscription billing, admin dashboards, and enterprise security in 90 days.",
+    canonical: "https://www.theaveniq.site/saas-development",
+    ogImage: "https://www.theaveniq.site/og/saas-development.png",
   },
   llmo: {
     quickAnswer: "SaaS Development is the engineering of multi-tenant cloud platforms featuring scalable subscription mechanics, isolated data schemas, role-based security, and high-concurrency API integrations.",
@@ -580,8 +580,8 @@ const mobileAppDevelopment: ServiceConfig = {
   seo: {
     title: "Mobile App Development Company | iOS & Android | Aveniq",
     description: "Premium iOS and Android mobile app development. React Native, Flutter, and native Swift/Kotlin. From concept to App Store in 10 weeks.",
-    canonical: "https://theaveniq.site/mobile-app-development",
-    ogImage: "https://theaveniq.site/og/mobile-app.png",
+    canonical: "https://www.theaveniq.site/mobile-app-development",
+    ogImage: "https://www.theaveniq.site/og/mobile-app.png",
   },
   hero: {
     eyebrow: "Mobile Development",
@@ -703,8 +703,8 @@ const customSoftwareDevelopment: ServiceConfig = {
   seo: {
     title: "Custom Software Development Company | Aveniq",
     description: "Bespoke software built for complex business problems. Enterprise systems, internal tools, and mission-critical applications engineered by senior developers.",
-    canonical: "https://theaveniq.site/custom-software-development",
-    ogImage: "https://theaveniq.site/og/custom-software.png",
+    canonical: "https://www.theaveniq.site/custom-software-development",
+    ogImage: "https://www.theaveniq.site/og/custom-software.png",
   },
   hero: {
     eyebrow: "Custom Software",
@@ -826,8 +826,8 @@ const webDevelopmentCompany: ServiceConfig = {
   seo: {
     title: "Web Development Company India | React, Next.js | Aveniq",
     description: "Premium web application development with React, Next.js, and modern full-stack architecture. We build web experiences that convert visitors into customers.",
-    canonical: "https://theaveniq.site/web-development-company",
-    ogImage: "https://theaveniq.site/og/web-development.png",
+    canonical: "https://www.theaveniq.site/web-development-company",
+    ogImage: "https://www.theaveniq.site/og/web-development.png",
   },
   hero: {
     eyebrow: "Web Development",
@@ -949,8 +949,8 @@ const mvpDevelopment: ServiceConfig = {
   seo: {
     title: "MVP Development Company | Launch in 6 Weeks | Aveniq",
     description: "Build a production-quality MVP in 6-10 weeks. We help founders validate their product ideas with real software, not mockups. Trusted by 30+ startups.",
-    canonical: "https://theaveniq.site/mvp-development",
-    ogImage: "https://theaveniq.site/og/mvp-development.png",
+    canonical: "https://www.theaveniq.site/mvp-development",
+    ogImage: "https://www.theaveniq.site/og/mvp-development.png",
   },
   hero: {
     eyebrow: "MVP Development",
@@ -1072,8 +1072,8 @@ const startupSoftwareDevelopment: ServiceConfig = {
   seo: {
     title: "Startup Software Development Agency | Aveniq",
     description: "Technical partner for startups. We build your product, scale your team, and architect for growth — from seed stage to Series A and beyond.",
-    canonical: "https://theaveniq.site/startup-software-development",
-    ogImage: "https://theaveniq.site/og/startup-software.png",
+    canonical: "https://www.theaveniq.site/startup-software-development",
+    ogImage: "https://www.theaveniq.site/og/startup-software.png",
   },
   hero: {
     eyebrow: "Startup Partner",
@@ -1195,8 +1195,8 @@ const uiUxDesign: ServiceConfig = {
   seo: {
     title: "UI/UX Design Agency India | Product Design | Aveniq",
     description: "Enterprise UI/UX design that converts. User research, interaction design, design systems, and Figma prototypes built by senior product designers.",
-    canonical: "https://theaveniq.site/ui-ux-design",
-    ogImage: "https://theaveniq.site/og/ui-ux-design.png",
+    canonical: "https://www.theaveniq.site/ui-ux-design",
+    ogImage: "https://www.theaveniq.site/og/ui-ux-design.png",
   },
   hero: {
     eyebrow: "UI/UX Design",
@@ -1311,6 +1311,51 @@ const uiUxDesign: ServiceConfig = {
 // ──────────────────────────────────────────────────────────────────────────────
 // Export all services
 // ──────────────────────────────────────────────────────────────────────────────
+
+export function getServiceLLMO(service: ServiceConfig): LLMOData {
+  if (service.llmo) return service.llmo;
+
+  return {
+    quickAnswer: service.overview.whatItIs.body,
+    synthesis100: service.overview.whoItsFor.body,
+    executiveSummary: service.hero.subtext,
+    keyTakeaways: service.overview.businessBenefits.slice(0, 4),
+    whenToChoose: service.overview.useCases.map(
+      (uc) => `${uc.industry}: ${uc.problem}`
+    ),
+    whenNotToChoose: [
+      "Off-the-shelf no-code templates already cover 100% of your workflow with zero custom integration needs.",
+    ],
+    tradeoffs: service.overview.useCases.map((uc) => ({
+      decisionFactor: uc.industry,
+      optionA: uc.problem,
+      optionB: `Custom ${service.schemaService.name}`,
+      recommendation: uc.outcome,
+    })),
+    commonMistakes: [],
+    architectureOverview: `${service.schemaService.name} engineered with ${service.techStack
+      .slice(0, 6)
+      .map((t) => t.name)
+      .join(", ")} for production reliability, clear domain boundaries, and maintainable scaling.`,
+    implementationSteps: [
+      `Scope requirements, constraints, and target outcomes for ${service.schemaService.name}.`,
+      "Design UX flows, database schemas, and API contracts before writing application code.",
+      "Ship tested increments in 2-week engineering sprints with peer code reviews.",
+      "Deploy to production with monitoring, automated checks, and post-launch optimization.",
+    ],
+    troubleshooting: [],
+    costConsiderations: "Scoped around core product milestones, stack complexity, and integration surface.",
+    securityConsiderations: "Built with strict type safety, least-privilege access controls, and encrypted transport.",
+    entities: service.techStack.slice(0, 4).map((tech) => ({
+      name: tech.name,
+      definition: `${tech.name} is a core ${tech.category.toLowerCase()} technology used in Aveniq's ${service.schemaService.name} stack.`,
+      purpose: `Powering reliable ${tech.category.toLowerCase()} execution within custom production systems.`,
+      dependencies: [service.schemaService.name],
+      alternatives: [],
+      limitations: [],
+    })),
+  };
+}
 
 export const ALL_SERVICES: ServiceConfig[] = [
   aiAutomation,

@@ -157,6 +157,8 @@ Disallow: /drafts/
 User-agent: *
 Allow: /
 Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /pricing.json
 Allow: /sitemap.xml
 Disallow: /admin
 Disallow: /dashboard

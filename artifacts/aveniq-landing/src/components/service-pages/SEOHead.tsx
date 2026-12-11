@@ -1,19 +1,153 @@
 import { useEffect } from "react";
 import type { ServiceConfig } from "@/data/serviceData";
+import { getServiceLLMO } from "@/data/serviceData";
+import { CANONICAL_ORIGIN, recordSsrMeta, recordSsrSchemas, toCanonicalOrigin } from "@/lib/ssr-head";
+import { organizationSchema, orgRef, websiteRef } from "@/components/SchemaMarkup";
 
 interface SEOHeadProps {
   service: ServiceConfig;
 }
 
+function buildServiceSchemas(service: ServiceConfig, canonicalUrl: string) {
+  const { seo, faqs, schemaService } = service;
+  const llmo = getServiceLLMO(service);
+  const siteUrl = CANONICAL_ORIGIN;
+
+  const orgSchema = organizationSchema;
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${canonicalUrl}#service`,
+    name: schemaService.name,
+    description: schemaService.description,
+    serviceType: schemaService.serviceType,
+    provider: orgRef,
+    isPartOf: websiteRef,
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+    url: canonicalUrl,
+    areaServed: {
+      "@type": "Country",
+      name: "India",
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: schemaService.name,
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${siteUrl}/#services` },
+      { "@type": "ListItem", position: 3, name: schemaService.name, item: canonicalUrl },
+    ],
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${canonicalUrl}#faq`,
+    isPartOf: websiteRef,
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+
+  const techArticleSchema = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "@id": `${canonicalUrl}#article`,
+    headline: seo.title,
+    description: seo.description,
+    abstract: llmo.quickAnswer,
+    articleBody: llmo.synthesis100,
+    author: orgRef,
+    publisher: orgRef,
+    isPartOf: websiteRef,
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+    url: canonicalUrl,
+    about: llmo.entities.map((e) => ({ "@type": "Thing", name: e.name, description: e.definition })),
+  };
+
+  const howToSchema = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "@id": `${canonicalUrl}#howto`,
+    name: `How to Implement ${schemaService.name}`,
+    description: llmo.executiveSummary,
+    isPartOf: websiteRef,
+    step: llmo.implementationSteps.map((stepText, idx) => ({
+      "@type": "HowToStep",
+      position: idx + 1,
+      name: `Step ${idx + 1}`,
+      text: stepText,
+    })),
+  };
+
+  const definedTermSetSchema = {
+    "@context": "https://schema.org",
+    "@type": "DefinedTermSet",
+    "@id": `${canonicalUrl}#lexicon`,
+    name: `${schemaService.name} Technical Lexicon`,
+    isPartOf: websiteRef,
+    definedTerm: llmo.entities.map((e) => ({
+      "@type": "DefinedTerm",
+      name: e.name,
+      description: e.definition,
+      termCode: e.name.toLowerCase().replace(/\s+/g, "-"),
+    })),
+  };
+
+  return {
+    orgSchema,
+    serviceSchema,
+    breadcrumbSchema,
+    faqSchema,
+    techArticleSchema,
+    howToSchema,
+    definedTermSetSchema,
+  };
+}
+
 /**
  * SEOHead — injects all SEO meta tags + JSON-LD schemas into document.head
- * via useEffect. Works in Vite SPA context (Googlebot executes JS).
+ * via useEffect on the client, and records them during SSR prerendering.
  */
 export function SEOHead({ service }: SEOHeadProps) {
+  const { seo } = service;
+  const canonicalUrl = toCanonicalOrigin(seo.canonical);
+  const ogImageUrl = toCanonicalOrigin(seo.ogImage);
+
+  if (typeof window === "undefined") {
+    const schemas = buildServiceSchemas(service, canonicalUrl);
+    recordSsrMeta({
+      title: seo.title,
+      description: seo.description,
+      canonical: canonicalUrl,
+      ogType: "website",
+      ogImage: ogImageUrl,
+      robots: "index, follow",
+    });
+    recordSsrSchemas(
+      [
+        schemas.orgSchema,
+        schemas.serviceSchema,
+        schemas.breadcrumbSchema,
+        schemas.faqSchema,
+        schemas.techArticleSchema,
+        schemas.howToSchema,
+        schemas.definedTermSetSchema,
+      ].filter(Boolean) as Array<Record<string, unknown>>
+    );
+  }
+
   useEffect(() => {
-    const { seo, hero, faqs, schemaService, routePath } = service;
-    const siteUrl = "https://www.theaveniq.site";
-    const canonicalUrl = seo.canonical.replace(/^https:\/\/theaveniq\.site(?=\/|$)/, siteUrl);
+    const schemas = buildServiceSchemas(service, canonicalUrl);
 
     // ── Helpers ──────────────────────────────────────────────────────────────
 
@@ -71,151 +205,17 @@ export function SEOHead({ service }: SEOHeadProps) {
     setMeta('meta[name="twitter:description"]', 'name=twitter:description', seo.description);
     setMeta('meta[name="twitter:image"]', 'name=twitter:image', seo.ogImage);
 
-    // ── JSON-LD: Organization ─────────────────────────────────────────────────
-    const orgSchema = {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      name: "Aveniq",
-      url: siteUrl,
-      logo: `${siteUrl}/logo.png`,
-      description:
-        "Aveniq is a premium software agency building SaaS platforms, AI automation systems, mobile apps, and custom software for startups and enterprises.",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "52 - Nabanagar, M.A Sarani, Birati",
-        addressLocality: "Kolkata",
-        addressCountry: "IN",
-      },
-      contactPoint: {
-        "@type": "ContactPoint",
-        email: "hello@theaveniq.site",
-        contactType: "customer service",
-        availableLanguage: ["English"],
-      },
-      sameAs: [
-        "https://linkedin.com/company/aveniq",
-        "https://twitter.com/aveniq",
-        "https://github.com/aveniq",
-      ],
-    };
-
-    // ── JSON-LD: Service ──────────────────────────────────────────────────────
-    const serviceSchema = {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      name: schemaService.name,
-      description: schemaService.description,
-      serviceType: schemaService.serviceType,
-      provider: {
-        "@type": "Organization",
-        name: "Aveniq",
-        url: siteUrl,
-      },
-      url: canonicalUrl,
-      areaServed: {
-        "@type": "Country",
-        name: "India",
-      },
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: schemaService.name,
-      },
-    };
-
-    // ── JSON-LD: BreadcrumbList ───────────────────────────────────────────────
-    const breadcrumbSchema = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: siteUrl,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Services",
-          item: `${siteUrl}/services`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: schemaService.name,
-          item: canonicalUrl,
-        },
-      ],
-    };
-
-    // ── JSON-LD: FAQPage ──────────────────────────────────────────────────────
-    const faqSchema = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: faq.answer,
-        },
-      })),
-    };
-
-    // ── JSON-LD: TechArticle (LLMO Machine Retrieval Schema) ──────────────────
-    const techArticleSchema = service.llmo ? {
-      "@context": "https://schema.org",
-      "@type": "TechArticle",
-      headline: seo.title,
-      description: seo.description,
-      abstract: service.llmo.quickAnswer,
-      articleBody: service.llmo.synthesis100,
-      author: {
-        "@type": "Organization",
-        name: "Aveniq Engineering Architecture Board",
-        url: siteUrl,
-      },
-      publisher: {
-        "@type": "Organization",
-        name: "Aveniq",
-        logo: `${siteUrl}/logo.png`,
-      },
-      url: canonicalUrl,
-      about: service.llmo.entities.map((e) => ({
-        "@type": "Thing",
-        name: e.name,
-        description: e.definition,
-      })),
-    } : null;
-
-    // ── JSON-LD: HowTo Schema ──────────────────────────────────────────────────
-    const howToSchema = service.llmo ? {
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      name: `How to Implement ${schemaService.name}`,
-      description: service.llmo.executiveSummary,
-      step: service.llmo.implementationSteps.map((stepText, idx) => ({
-        "@type": "HowToStep",
-        position: idx + 1,
-        name: `Step ${idx + 1}`,
-        text: stepText,
-      })),
-    } : null;
-
-    // ── JSON-LD: DefinedTermSet ───────────────────────────────────────────────
-    const definedTermSetSchema = service.llmo ? {
-      "@context": "https://schema.org",
-      "@type": "DefinedTermSet",
-      name: `${schemaService.name} Technical Lexicon`,
-      definedTerm: service.llmo.entities.map((e) => ({
-        "@type": "DefinedTerm",
-        name: e.name,
-        description: e.definition,
-        termCode: e.name.toLowerCase().replace(/\s+/g, "-"),
-      })),
-    } : null;
-
     // Inject all schemas
+    const {
+      orgSchema,
+      serviceSchema,
+      breadcrumbSchema,
+      faqSchema,
+      techArticleSchema,
+      howToSchema,
+      definedTermSetSchema,
+    } = schemas;
+
     injectScript("schema-org", JSON.stringify(orgSchema));
     injectScript("schema-service", JSON.stringify(serviceSchema));
     injectScript("schema-breadcrumb", JSON.stringify(breadcrumbSchema));

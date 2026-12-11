@@ -52,7 +52,7 @@ export default function DocsPage() {
       <SEOHead
         title="Public Engineering Documentation & Architecture Specs | Aveniq"
         description="Public technical documentation for AI agent state machines, Model Context Protocol (MCP), enterprise RAG, multi-tenant SaaS architecture, and CI/CD pipelines."
-        canonical="https://theaveniq.site/docs"
+        canonical="https://www.theaveniq.site/docs"
       />
       <SchemaMarkup
         schema={[
@@ -61,7 +61,7 @@ export default function DocsPage() {
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             "name": "Public Engineering Documentation Hub",
-            "url": "https://theaveniq.site/docs",
+            "url": "https://www.theaveniq.site/docs",
           },
         ]}
       />
@@ -92,9 +92,9 @@ export default function DocsPage() {
                   </span>
                   <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-white transition-colors" />
                 </div>
-                <h3 className="text-white font-medium text-lg mb-2 group-hover:text-[#9C89D9] transition-colors">
+                <h2 className="text-white font-medium text-lg mb-2 group-hover:text-[#9C89D9] transition-colors">
                   {doc.title}
-                </h3>
+                </h2>
                 <p className="text-white/60 text-sm font-light leading-relaxed">
                   {doc.description}
                 </p>

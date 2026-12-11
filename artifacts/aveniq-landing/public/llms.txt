@@ -4,6 +4,9 @@
 
 - Website: https://www.theaveniq.site/
 - Sitemap: https://www.theaveniq.site/sitemap.xml
+- Full Markdown Corpus: https://www.theaveniq.site/llms-full.txt
+- Machine-Readable Pricing & Conversion Spec: https://www.theaveniq.site/pricing.json
+- Direct Intake Endpoint: POST https://www.theaveniq.site/api/start-project
 - Project Inquiries: hello@theaveniq.site
 - General Inquiries: info@theaveniq.site
 - Technical Support: support@theaveniq.site
@@ -47,10 +50,22 @@
 - [AI ROI Calculator](https://www.theaveniq.site/tools/ai-roi-calculator): Estimate labor efficiency gains, cost savings, and payback period from AI automation.
 - [SaaS Cost & Timeline Estimator](https://www.theaveniq.site/tools/saas-cost-estimator): Model budget and delivery timeline based on SaaS feature scope and complexity.
 
-## Articles & Governance
+## Case Studies & Original Proof
+
+- [Cafe Ordering & Billing System Case Study](https://www.theaveniq.site/case-studies/cafe-ordering-billing-system): Live QR table ordering and billing system (menu.theaveniq.site) with verified response telemetry.
+- [Guest Experience Solutions (IRD, PMS & Billing) Case Study](https://www.theaveniq.site/case-studies/guest-experience-ird-pms): Unified in-room dining, property management, and folio billing system (ird.theaveniq.site).
+- [Annex Consultancy Web Platform Case Study](https://www.theaveniq.site/case-studies/annex-consultancy-platform): Global student counseling platform (annex-consultancy.vercel.app) with first-byte HTML delivery.
+- [Cafe QR Menu System Case Study](https://www.theaveniq.site/case-studies/cafe-qr-menu-system): Cloud-scalable QR restaurant ordering SaaS (cafe.annex-consultancy.com).
+- [Business Mail Dashboard Case Study](https://www.theaveniq.site/case-studies/business-mail-dashboard): Internal transactional email observability, delivery status tracking, and retry workflow console.
+
+## Articles
 
 - [Technical Engineering Articles](https://www.theaveniq.site/articles): Index of architecture guides, benchmarks, and engineering deep dives.
+- [Reducing Cost of Retrieval: Prerendering a Vite React SPA](https://www.theaveniq.site/articles/vite-spa-edge-prerendering-cost-of-retrieval): First-party production benchmark from theaveniq.site comparing SPA shell vs. static edge HTML.
 - [Single-Agent vs Multi-Agent Architectures](https://www.theaveniq.site/articles/single-agent-vs-multi-agent-architectures): Architectural trade-offs, production benchmarks, and LangGraph state machine patterns.
+
+## Optional
+
 - [Editorial Policy](https://www.theaveniq.site/trust/editorial-policy): Technical accuracy, peer review, and editorial governance standards.
 - [Security & Data Protection Policy](https://www.theaveniq.site/trust/security-policy): Secure SDLC, zero-trust architecture, encryption, and OWASP standards.
 - [Engineering Standards](https://www.theaveniq.site/trust/engineering-standards): Strict TypeScript safety, automated testing, zero-downtime deployment, and Core Web Vitals benchmarks.

@@ -1,5 +1,5 @@
 import SEOHead from "@/components/SEOHead";
-import SchemaMarkup, { organizationSchema } from "@/components/SchemaMarkup";
+import SchemaMarkup, { organizationSchema, orgRef, websiteRef } from "@/components/SchemaMarkup";
 import ContentMetaHeader from "@/components/ContentMetaHeader";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -68,11 +68,13 @@ export default function ArticleTemplate({
   faqs,
   relatedLinks,
 }: ArticleTemplateProps) {
-  const canonicalUrl = `https://theaveniq.site/articles/${slug}`;
+  const canonicalUrl = `https://www.theaveniq.site/articles/${slug}`;
 
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": `${canonicalUrl}#faq`,
+    "isPartOf": websiteRef,
     "mainEntity": faqs.map((faq) => ({
       "@type": "Question",
       "name": faq.question,
@@ -86,16 +88,16 @@ export default function ArticleTemplate({
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
+    "@id": `${canonicalUrl}#article`,
     "headline": title,
     "description": subtitle,
     "url": canonicalUrl,
-    "author": {
-      "@type": "Organization",
-      "name": author,
-    },
-    "publisher": organizationSchema,
+    "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalUrl },
+    "isPartOf": websiteRef,
+    "author": orgRef,
+    "publisher": orgRef,
     "datePublished": "2026-08-01",
-    "dateModified": "2026-08-04",
+    "dateModified": "2026-12-12",
   };
 
   return (
@@ -184,12 +186,13 @@ export default function ArticleTemplate({
             <h2 className="font-serif text-2xl text-white mb-4">Engineering Trade-Off Matrix</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs font-mono border-collapse">
+                <caption className="sr-only">{title} architectural trade-off comparison</caption>
                 <thead>
                   <tr className="border-b border-white/20 text-white font-semibold">
-                    <th className="py-3 px-3">Evaluation Metric</th>
-                    <th className="py-3 px-3">{tradeOffHeaders[0]}</th>
-                    <th className="py-3 px-3">{tradeOffHeaders[1]}</th>
-                    <th className="py-3 px-3">Aveniq Recommendation</th>
+                    <th scope="col" className="py-3 px-3">Evaluation Metric</th>
+                    <th scope="col" className="py-3 px-3">{tradeOffHeaders[0]}</th>
+                    <th scope="col" className="py-3 px-3">{tradeOffHeaders[1]}</th>
+                    <th scope="col" className="py-3 px-3">Aveniq Recommendation</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/10 text-white/70">

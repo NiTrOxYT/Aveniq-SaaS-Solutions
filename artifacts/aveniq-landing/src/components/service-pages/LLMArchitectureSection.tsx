@@ -56,18 +56,18 @@ export function LLMArchitectureSection({ llmo }: LLMArchitectureSectionProps) {
               <Cpu className="w-5 h-5 text-[#9C89D9]" />
               <h3 className="text-xl font-medium text-white">Implementation Methodology</h3>
             </div>
-            <div className="space-y-4">
+            <ol className="space-y-4 list-none">
               {llmo.implementationSteps.map((step, idx) => (
-                <div key={idx} className="p-4 rounded-2xl bg-white/[0.015] border border-white/[0.06] flex items-start gap-4">
-                  <span className="w-7 h-7 rounded-xl bg-[#6750A4]/20 border border-[#9C89D9]/30 text-[#9C89D9] font-mono text-xs flex items-center justify-center shrink-0 mt-0.5">
+                <li key={idx} className="p-4 rounded-2xl bg-white/[0.015] border border-white/[0.06] flex items-start gap-4">
+                  <span aria-hidden="true" className="w-7 h-7 rounded-xl bg-[#6750A4]/20 border border-[#9C89D9]/30 text-[#9C89D9] font-mono text-xs flex items-center justify-center shrink-0 mt-0.5">
                     {idx + 1}
                   </span>
                   <p className="text-xs md:text-sm text-white/80 font-sans leading-relaxed">
                     {step}
                   </p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
 
         </div>
@@ -80,13 +80,19 @@ export function LLMArchitectureSection({ llmo }: LLMArchitectureSectionProps) {
               <h3 className="text-xl font-medium text-white">Machine-Readable Entity Definitions</h3>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-              {/* Entity Selector Pills */}
-              <div className="lg:col-span-4 space-y-2">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Entity Selector Pills (highlight + jump on user click) */}
+              <div className="lg:col-span-4 space-y-2 lg:sticky lg:top-28">
                 {llmo.entities.map((e, idx) => (
                   <button
                     key={idx}
-                    onClick={() => setActiveEntityIndex(idx)}
+                    type="button"
+                    onClick={() => {
+                      setActiveEntityIndex(idx);
+                      document
+                        .getElementById(`entity-spec-${idx}`)
+                        ?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+                    }}
                     className={`w-full text-left p-4 rounded-2xl border transition-all duration-300 flex items-center justify-between cursor-pointer ${
                       activeEntityIndex === idx
                         ? "bg-[#6750A4]/20 border-[#9C89D9]/40 text-white"
@@ -99,59 +105,82 @@ export function LLMArchitectureSection({ llmo }: LLMArchitectureSectionProps) {
                 ))}
               </div>
 
-              {/* Active Entity Card */}
-              <div className="lg:col-span-8">
-                {llmo.entities[activeEntityIndex] && (
-                  <div className="p-8 rounded-3xl bg-[#09090d] border border-white/[0.08] space-y-6">
+              {/* All Entity Cards Rendered in DOM for Vector Embedding Coverage */}
+              <div className="lg:col-span-8 space-y-6">
+                {llmo.entities.map((entity, idx) => (
+                  <article
+                    key={idx}
+                    id={`entity-spec-${idx}`}
+                    onMouseEnter={() => setActiveEntityIndex(idx)}
+                    className={`p-8 rounded-3xl bg-[#09090d] border transition-colors space-y-6 ${
+                      activeEntityIndex === idx ? "border-[#9C89D9]/40" : "border-white/[0.08]"
+                    }`}
+                  >
                     <div>
                       <span className="text-[10px] font-mono text-[#9C89D9] uppercase tracking-widest block mb-1">
                         Technical Entity Spec
                       </span>
-                      <h4 className="text-xl font-serif text-white">{llmo.entities[activeEntityIndex].name}</h4>
+                      <h4 className="text-xl font-serif text-white">{entity.name}</h4>
                     </div>
 
-                    <div className="space-y-4 text-xs md:text-sm">
+                    <dl className="space-y-4 text-xs md:text-sm">
                       <div>
-                        <strong className="text-white/40 font-mono uppercase tracking-wider block text-[10px] mb-1">Definition</strong>
-                        <p className="text-white/80 font-sans leading-relaxed">{llmo.entities[activeEntityIndex].definition}</p>
+                        <dt className="text-white/40 font-mono uppercase tracking-wider block text-[10px] mb-1">Definition</dt>
+                        <dd className="text-white/80 font-sans leading-relaxed">{entity.definition}</dd>
                       </div>
 
                       <div>
-                        <strong className="text-white/40 font-mono uppercase tracking-wider block text-[10px] mb-1">Primary Purpose</strong>
-                        <p className="text-white/70 font-sans leading-relaxed">{llmo.entities[activeEntityIndex].purpose}</p>
+                        <dt className="text-white/40 font-mono uppercase tracking-wider block text-[10px] mb-1">Primary Purpose</dt>
+                        <dd className="text-white/70 font-sans leading-relaxed">{entity.purpose}</dd>
                       </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-white/[0.06]">
-                        <div>
-                          <strong className="text-[#10B981] font-mono uppercase tracking-wider block text-[10px] mb-1">Dependencies</strong>
-                          <ul className="text-white/60 font-mono text-xs space-y-1">
-                            {llmo.entities[activeEntityIndex].dependencies.map((d, i) => (
-                              <li key={i}>• {d}</li>
-                            ))}
-                          </ul>
-                        </div>
+                      {(entity.dependencies.length > 0 ||
+                        entity.alternatives.length > 0 ||
+                        entity.limitations.length > 0) && (
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-white/[0.06]">
+                          {entity.dependencies.length > 0 && (
+                            <div>
+                              <dt className="text-[#10B981] font-mono uppercase tracking-wider block text-[10px] mb-1">Dependencies</dt>
+                              <dd>
+                                <ul className="text-white/60 font-mono text-xs space-y-1">
+                                  {entity.dependencies.map((d, i) => (
+                                    <li key={i}>• {d}</li>
+                                  ))}
+                                </ul>
+                              </dd>
+                            </div>
+                          )}
 
-                        <div>
-                          <strong className="text-[#9C89D9] font-mono uppercase tracking-wider block text-[10px] mb-1">Alternatives</strong>
-                          <ul className="text-white/60 font-mono text-xs space-y-1">
-                            {llmo.entities[activeEntityIndex].alternatives.map((a, i) => (
-                              <li key={i}>• {a}</li>
-                            ))}
-                          </ul>
-                        </div>
+                          {entity.alternatives.length > 0 && (
+                            <div>
+                              <dt className="text-[#9C89D9] font-mono uppercase tracking-wider block text-[10px] mb-1">Alternatives</dt>
+                              <dd>
+                                <ul className="text-white/60 font-mono text-xs space-y-1">
+                                  {entity.alternatives.map((a, i) => (
+                                    <li key={i}>• {a}</li>
+                                  ))}
+                                </ul>
+                              </dd>
+                            </div>
+                          )}
 
-                        <div>
-                          <strong className="text-rose-400 font-mono uppercase tracking-wider block text-[10px] mb-1">Limitations</strong>
-                          <ul className="text-white/60 font-mono text-xs space-y-1">
-                            {llmo.entities[activeEntityIndex].limitations.map((l, i) => (
-                              <li key={i}>• {l}</li>
-                            ))}
-                          </ul>
+                          {entity.limitations.length > 0 && (
+                            <div>
+                              <dt className="text-rose-400 font-mono uppercase tracking-wider block text-[10px] mb-1">Limitations</dt>
+                              <dd>
+                                <ul className="text-white/60 font-mono text-xs space-y-1">
+                                  {entity.limitations.map((l, i) => (
+                                    <li key={i}>• {l}</li>
+                                  ))}
+                                </ul>
+                              </dd>
+                            </div>
+                          )}
                         </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
+                      )}
+                    </dl>
+                  </article>
+                ))}
               </div>
             </div>
           </div>

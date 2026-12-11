@@ -5,6 +5,8 @@ import { Link, useLocation } from "wouter";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
+import SemanticAnswerBlocks from "@/components/SemanticAnswerBlocks";
+import RelatedContextGrid from "@/components/RelatedContextGrid";
 import { PhoneMenuMockup } from "@/components/qr-menu/PhoneMenuMockup";
 import { BotanicalDecorations } from "@/components/qr-menu/BotanicalDecorations";
 import { TableVideoShowcase } from "@/components/qr-menu/TableVideoShowcase";
@@ -28,8 +30,8 @@ export default function QRMenuPage() {
     <div className="relative bg-[#F7F3EC] text-[#332A24] min-h-screen selection:bg-[#EADBCE] selection:text-[#332A24] overflow-x-hidden">
       <SEOHead
         title="Aveniq QR Menu — Beautiful Digital Menus for Modern Cafés"
-        description="Turn your printed menu into a warm, modern digital experience. Let guests browse and order from their phones while you update your menu anytime without reprinting."
-        canonical="https://theaveniq.site/qr-menu"
+        description="Turn your printed menu into a warm digital experience. Guests browse and order from their phones while you update menus anytime without reprinting."
+        canonical="https://www.theaveniq.site/qr-menu"
         keywords="Aveniq QR menu, café digital menu, coffee shop menu, restaurant QR code, contactless table ordering, boutique hospitality"
       />
 
@@ -363,6 +365,94 @@ export default function QRMenuPage() {
 
         </div>
       </section>
+
+      <SemanticAnswerBlocks
+        id="qr-menu-summary"
+        theme="light"
+        sectionLabel="Product Overview"
+        heading="How Aveniq QR Menu Works for Modern Cafés"
+        directAnswerTitle="What Is Aveniq QR Menu?"
+        directAnswer="Aveniq QR Menu is a digital café and restaurant menu platform that opens directly in a guest's mobile browser with zero app downloads required. Owners can update item prices, categories, photos, and out-of-stock status in real time without reprinting paper or plastic menus."
+        stepsTitle="How Cafés Launch in 4 Steps"
+        steps={[
+          "Share your existing printed menu, item descriptions, and café branding with Aveniq.",
+          "Aveniq digitizes your unlimited items, categories, and photography into a fast mobile menu.",
+          "Place custom-branded QR standees on tables so guests scan and browse in under 100ms.",
+          "Update prices, daily specials, or mark sold-out items live anytime with zero reprinting cost.",
+        ]}
+        tableTitle="Aveniq QR Menu Specifications"
+        tableCaption="Key technical specifications and pricing tiers for Aveniq QR Menu"
+        tableHeaders={["Feature", "Specification", "Included Benefit"]}
+        tableRows={[
+          {
+            metric: "Menu Load Speed",
+            specification: "<100ms QR Scan Load",
+            detail: "Instant mobile browser opening with zero app installation required",
+          },
+          {
+            metric: "Pricing Range",
+            specification: "₹6 – ₹9 / table / day",
+            detail: "Scales by duration from 1 month (₹9/day) to 12 months (₹6/day)",
+          },
+          {
+            metric: "Trial Period",
+            specification: "7-Day Free Trial",
+            detail: "Test live with café guests before committing to a paid subscription",
+          },
+          {
+            metric: "Catalog Updates",
+            specification: "Unlimited Items & 86 Toggle",
+            detail: "Edit prices, add specials, and hide sold-out items immediately",
+          },
+        ]}
+        includeSchema
+        canonicalUrl="https://www.theaveniq.site/qr-menu"
+        semanticConceptsTitle="Why Cafés Switch from Printed Menus to QR"
+        semanticConcepts={[
+          {
+            concept: "Zero Menu Reprinting Overhead",
+            meaning: "Change seasonal drinks, ingredient descriptions, or prices anytime online without throwing away laminated or printed paper menus.",
+          },
+          {
+            concept: "No Mobile App Friction",
+            meaning: "Guests scan a wooden table standee with their phone camera and browse immediately in Safari or Chrome with sub-100ms page load.",
+          },
+          {
+            concept: "Instant 86 Sold-Out Control",
+            meaning: "Mark unavailable pastries or single-origin roasts out of stock in seconds so servers never have to apologize after an order.",
+          },
+          {
+            concept: "Café-Matched Editorial Design",
+            meaning: "Built specifically for specialty coffee shops, bakeries, and boutique dining rather than generic, cluttered restaurant PDF viewers.",
+          },
+        ]}
+      />
+
+      <RelatedContextGrid
+        theme="light"
+        heading="Explore Aveniq QR Menu Resources"
+        subheading="Compare pricing plans, inspect live hospitality deployments, and connect with our engineering team."
+        items={[
+          {
+            title: "QR Menu Pricing Calculator",
+            description: "Estimate monthly and multi-month per-table pricing starting at ₹6–₹9/day.",
+            href: "/qr-menu/pricing",
+            category: "Tool",
+          },
+          {
+            title: "Cafe Ordering & Billing Case Study",
+            description: "Inspect live table ordering and counter billing deployed at menu.theaveniq.site.",
+            href: "/case-studies/cafe-ordering-billing-system",
+            category: "Solution",
+          },
+          {
+            title: "Guest Experience (IRD & PMS) Case Study",
+            description: "See how Aveniq connects in-room dining and property billing at ird.theaveniq.site.",
+            href: "/case-studies/guest-experience-ird-pms",
+            category: "Solution",
+          },
+        ]}
+      />
 
       {/* ── 5. FINAL WARM CTA SECTION ── */}
       <section className="py-24 sm:py-32 px-4 sm:px-6 border-t border-[#E4DBCF] bg-[#F7F3EC] text-center">

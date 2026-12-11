@@ -103,6 +103,8 @@ export function ServicePortfolio({ service }: ServicePortfolioProps) {
                   <img
                     src={proj.imageUrl}
                     alt={proj.title}
+                    width={1200}
+                    height={675}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"

@@ -32,7 +32,7 @@ export default function BestPracticesPage() {
       <SEOHead
         title="Engineering Best Practices & Code Standards | Aveniq"
         description="Review Aveniq's internal software engineering standards, code review checklists, testing coverage requirements, and deployment protocols."
-        canonical="https://theaveniq.site/best-practices"
+        canonical="https://www.theaveniq.site/best-practices"
       />
       <SchemaMarkup
         schema={[
@@ -41,7 +41,7 @@ export default function BestPracticesPage() {
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             "name": "Engineering Best Practices & Standards",
-            "url": "https://theaveniq.site/best-practices",
+            "url": "https://www.theaveniq.site/best-practices",
           },
         ]}
       />
@@ -65,9 +65,9 @@ export default function BestPracticesPage() {
               className="p-6 rounded-2xl bg-zinc-950 border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4"
             >
               <div>
-                <h3 className="text-white font-medium text-lg mb-1 flex items-center gap-2">
+                <h2 className="text-white font-medium text-lg mb-1 flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5 text-[#9C89D9]" /> {item.title}
-                </h3>
+                </h2>
                 <p className="text-white/60 text-sm font-light leading-relaxed pl-7">
                   {item.desc}
                 </p>

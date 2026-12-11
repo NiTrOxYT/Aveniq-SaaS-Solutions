@@ -21,7 +21,7 @@ export default function ArticlesIndexPage() {
       <SEOHead
         title="Technical Engineering Articles & Architecture Guides | Aveniq"
         description="Deep technical articles on AI Agents, Model Context Protocol (MCP), Enterprise RAG, Multi-Tenant SaaS, Microservices, and Cloud Engineering."
-        canonical="https://theaveniq.site/articles"
+        canonical="https://www.theaveniq.site/articles"
       />
       <SchemaMarkup
         schema={[
@@ -30,7 +30,7 @@ export default function ArticlesIndexPage() {
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             "name": "Technical Engineering Articles & Architecture Guides",
-            "url": "https://theaveniq.site/articles",
+            "url": "https://www.theaveniq.site/articles",
           },
         ]}
       />
@@ -76,35 +76,60 @@ export default function ArticlesIndexPage() {
 
         {/* Articles Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-          {filteredTopics.map((topic) => (
-            <Link
-              key={topic.id}
-              href={`/articles/${topic.slug}`}
-              className="group p-6 rounded-2xl bg-zinc-950 border border-white/10 hover:border-[#9C89D9]/50 transition-all duration-300 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#9C89D9] bg-[#6750A4]/20 px-2.5 py-0.5 rounded-full border border-[#9C89D9]/20">
-                    {topic.cluster}
-                  </span>
-                  <span className="text-[10px] font-mono text-white/40">{topic.targetWords.toLocaleString()} words</span>
+          {filteredTopics.map((topic) => {
+            const cardBody = (
+              <>
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#9C89D9] bg-[#6750A4]/20 px-2.5 py-0.5 rounded-full border border-[#9C89D9]/20">
+                      {topic.cluster}
+                    </span>
+                    <span className="text-[10px] font-mono text-white/40">{topic.targetWords.toLocaleString()} words</span>
+                  </div>
+                  <h2 className="text-white font-medium text-lg mb-2 group-hover:text-[#9C89D9] transition-colors leading-snug">
+                    {topic.title}
+                  </h2>
+                  <p className="text-white/60 text-xs font-light leading-relaxed mb-6">
+                    {topic.summary}
+                  </p>
                 </div>
-                <h3 className="text-white font-medium text-lg mb-2 group-hover:text-[#9C89D9] transition-colors leading-snug">
-                  {topic.title}
-                </h3>
-                <p className="text-white/60 text-xs font-light leading-relaxed mb-6">
-                  {topic.summary}
-                </p>
-              </div>
 
-              <div className="flex items-center justify-between text-xs text-white/40 border-t border-white/5 pt-4">
-                <span className="text-emerald-400 font-mono text-[10px]">Priority: {topic.priority}</span>
-                <span className="flex items-center gap-1 text-[#9C89D9] font-medium group-hover:text-white transition-colors">
-                  Read Article <ArrowUpRight className="w-3.5 h-3.5" />
-                </span>
+                <div className="flex items-center justify-between text-xs text-white/40 border-t border-white/5 pt-4">
+                  <span className="text-emerald-400 font-mono text-[10px]">
+                    {topic.published ? "Published" : `Scheduled • Priority: ${topic.priority}`}
+                  </span>
+                  {topic.published ? (
+                    <span className="flex items-center gap-1 text-[#9C89D9] font-medium group-hover:text-white transition-colors">
+                      Read Article <ArrowUpRight className="w-3.5 h-3.5" />
+                    </span>
+                  ) : (
+                    <span className="font-mono text-[10px] text-white/35">In Research</span>
+                  )}
+                </div>
+              </>
+            );
+
+            if (topic.published) {
+              return (
+                <Link
+                  key={topic.id}
+                  href={`/articles/${topic.slug}`}
+                  className="group p-6 rounded-2xl bg-zinc-950 border border-white/10 hover:border-[#9C89D9]/50 transition-all duration-300 flex flex-col justify-between"
+                >
+                  {cardBody}
+                </Link>
+              );
+            }
+
+            return (
+              <div
+                key={topic.id}
+                className="p-6 rounded-2xl bg-zinc-950/60 border border-white/[0.06] flex flex-col justify-between opacity-80"
+              >
+                {cardBody}
               </div>
-            </Link>
-          ))}
+            );
+          })}
         </div>
 
         <RelatedContextGrid

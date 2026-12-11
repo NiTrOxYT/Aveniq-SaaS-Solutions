@@ -36,7 +36,7 @@ export default function ProcurementPage() {
       <SEOHead
         title="Enterprise Procurement & Vendor Security Hub | Aveniq"
         description="Enterprise procurement support, vendor security questionnaires, SLA commitments, technical capability statements, and disaster recovery blueprints."
-        canonical="https://theaveniq.site/procurement"
+        canonical="https://www.theaveniq.site/procurement"
       />
       <SchemaMarkup
         schema={[
@@ -45,7 +45,7 @@ export default function ProcurementPage() {
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             "name": "Enterprise Procurement & Security Hub",
-            "url": "https://theaveniq.site/procurement",
+            "url": "https://www.theaveniq.site/procurement",
           },
         ]}
       />
@@ -72,7 +72,7 @@ export default function ProcurementPage() {
                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#9C89D9] bg-[#6750A4]/20 px-2.5 py-0.5 rounded-full border border-[#9C89D9]/20 inline-block mb-3">
                   {doc.tag}
                 </span>
-                <h3 className="text-white font-medium text-lg mb-1">{doc.title}</h3>
+                <h2 className="text-white font-medium text-lg mb-1">{doc.title}</h2>
                 <p className="text-white/60 text-sm font-light leading-relaxed max-w-3xl">
                   {doc.desc}
                 </p>

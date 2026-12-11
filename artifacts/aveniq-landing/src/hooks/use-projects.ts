@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
+import { getInitialProjects } from "@/lib/ssr-projects";
 
 export interface Project {
   id: string;
@@ -14,8 +15,8 @@ export interface Project {
 }
 
 export function useProjects() {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [projects, setProjects] = useState<Project[]>(() => getInitialProjects());
+  const [loading, setLoading] = useState(() => getInitialProjects().length === 0);
 
   const loadProjects = async () => {
     try {

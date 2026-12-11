@@ -27,8 +27,8 @@ export default function AIRoiCalculatorPage() {
     <div className="bg-black min-h-screen text-white selection:bg-[#6750A4]">
       <SEOHead
         title="AI ROI & Automation Savings Calculator | Aveniq"
-        description="Calculate potential annual cost savings, time saved, and first-year ROI from deploying custom AI agents, workflow automation, and RAG architectures in your enterprise."
-        canonical="https://theaveniq.site/tools/ai-roi-calculator"
+        description="Calculate annual cost savings, time saved, and first-year ROI from custom AI agents, workflow automation, and RAG pipelines."
+        canonical="https://www.theaveniq.site/tools/ai-roi-calculator"
       />
       <SchemaMarkup
         schema={[
@@ -196,9 +196,9 @@ export default function AIRoiCalculatorPage() {
               category: "Tool",
             },
             {
-              title: "RAG vs Fine-Tuning Comparison",
-              description: "Deep dive on model customization architecture strategies.",
-              href: "/compare/rag-vs-fine-tuning",
+              title: "Single-Agent vs Multi-Agent Systems",
+              description: "Deep dive on agent coordination, RAG memory, and production trade-offs.",
+              href: "/articles/single-agent-vs-multi-agent-architectures",
               category: "Guide",
             },
           ]}

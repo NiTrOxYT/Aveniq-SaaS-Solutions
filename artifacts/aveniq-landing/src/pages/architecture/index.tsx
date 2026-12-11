@@ -40,7 +40,7 @@ export default function ArchitecturePage() {
       <SEOHead
         title="System Architecture Blueprint Library | Aveniq"
         description="Explore enterprise system architecture diagrams and blueprints for Multi-Tenant SaaS, Agentic AI, RAG pipelines, and Event-Driven Microservices."
-        canonical="https://theaveniq.site/architecture"
+        canonical="https://www.theaveniq.site/architecture"
       />
       <SchemaMarkup
         schema={[
@@ -49,7 +49,7 @@ export default function ArchitecturePage() {
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             "name": "System Architecture Blueprint Library",
-            "url": "https://theaveniq.site/architecture",
+            "url": "https://www.theaveniq.site/architecture",
           },
         ]}
       />
@@ -78,9 +78,9 @@ export default function ArchitecturePage() {
                   <Layers className="w-4 h-4 text-emerald-400" />
                   <span>{blueprint.stack}</span>
                 </div>
-                <h3 className="text-white font-medium text-xl group-hover:text-[#9C89D9] transition-colors">
+                <h2 className="text-white font-medium text-xl group-hover:text-[#9C89D9] transition-colors">
                   {blueprint.title}
-                </h3>
+                </h2>
                 <p className="text-white/60 text-sm font-light leading-relaxed max-w-3xl">
                   {blueprint.description}
                 </p>

@@ -43,7 +43,7 @@ export default function DevelopersPage() {
       <SEOHead
         title="Developer Hub & Open Source Ecosystem | Aveniq"
         description="Explore Aveniq's open source SDKs, Next.js SaaS boilerplates, Model Context Protocol (MCP) tools, and AI agent frameworks."
-        canonical="https://theaveniq.site/developers"
+        canonical="https://www.theaveniq.site/developers"
       />
       <SchemaMarkup
         schema={[
@@ -52,7 +52,7 @@ export default function DevelopersPage() {
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             "name": "Developer Hub & Open Source Ecosystem",
-            "url": "https://theaveniq.site/developers",
+            "url": "https://www.theaveniq.site/developers",
           },
         ]}
       />
@@ -82,9 +82,9 @@ export default function DevelopersPage() {
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
                     <Box className="w-5 h-5 text-[#9C89D9]" />
-                    <h3 className="text-white font-mono font-semibold text-lg group-hover:text-[#9C89D9] transition-colors">
+                    <h2 className="text-white font-mono font-semibold text-lg group-hover:text-[#9C89D9] transition-colors">
                       {proj.title}
-                    </h3>
+                    </h2>
                   </div>
                   <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-white transition-colors" />
                 </div>

@@ -12,7 +12,7 @@ export default function SecurityPolicyPage() {
       <SEOHead
         title="Security & Data Protection Standards | Aveniq"
         description="Discover Aveniq's Secure Software Development Lifecycle (SDLC), OWASP-aligned coding practices, data encryption standards, and enterprise compliance framework."
-        canonical="https://theaveniq.site/trust/security-policy"
+        canonical="https://www.theaveniq.site/trust/security-policy"
       />
       <SchemaMarkup
         schema={[
@@ -21,7 +21,7 @@ export default function SecurityPolicyPage() {
             "@context": "https://schema.org",
             "@type": "WebPage",
             "name": "Security & Compliance Policy",
-            "url": "https://theaveniq.site/trust/security-policy",
+            "url": "https://www.theaveniq.site/trust/security-policy",
             "publisher": organizationSchema,
           },
         ]}
