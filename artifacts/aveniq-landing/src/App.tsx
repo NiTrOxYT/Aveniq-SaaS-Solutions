@@ -171,6 +171,12 @@ function LoadingScreen() {
 }
 
 function HomePage() {
+  useEffect(() => {
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, []);
+
   return (
     <div className="relative bg-black min-h-screen text-white selection:bg-[#6750A4] selection:text-white">
       <SEOHead

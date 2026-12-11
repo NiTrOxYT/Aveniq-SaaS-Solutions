@@ -17,17 +17,29 @@ export function MenuCategoryTabs({
   const reduce = useReducedMotion();
   const tabsContainerRef = useRef<HTMLDivElement>(null);
   const activeTabRef = useRef<HTMLButtonElement>(null);
+  const isFirstRender = useRef(true);
 
-  // Auto-scroll active tab into view on mobile / narrow viewports
+  // Scroll only the horizontal tab strip on user-driven category changes (never scroll the page on mount)
   useEffect(() => {
-    if (activeTabRef.current && tabsContainerRef.current) {
-      activeTabRef.current.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "center",
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    const container = tabsContainerRef.current;
+    const tab = activeTabRef.current;
+    if (tab && container) {
+      const containerRect = container.getBoundingClientRect();
+      const tabRect = tab.getBoundingClientRect();
+      const targetLeft =
+        container.scrollLeft +
+        (tabRect.left - containerRect.left) -
+        (containerRect.width - tabRect.width) / 2;
+      container.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: reduce ? "auto" : "smooth",
       });
     }
-  }, [activeCategory]);
+  }, [activeCategory, reduce]);
 
   return (
     <div
